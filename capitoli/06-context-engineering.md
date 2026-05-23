@@ -1,338 +1,252 @@
-# Modulo 6 -- Context Engineering
+# Capitolo 6 -- Context Engineering
 
-## Come usare questo capitolo con NotebookLM
+**Corso:** Coding Agent e Agentic Software Engineering (edizione 2026)
+**Livello:** universitario / professionalizzante
+**Ultimo aggiornamento:** 23 maggio 2026
 
-Questo file e' progettato per essere caricato singolarmente in NotebookLM. Contiene contesto, spiegazioni, esempi, checklist e domande guida. Dopo il caricamento puoi chiedere a NotebookLM di:
+## Abstract
 
-- spiegarti il capitolo come se fossi uno sviluppatore esperto ma nuovo al mondo AI;
-- creare una mappa concettuale dei concetti chiave;
-- generare quiz, flashcard e domande di colloquio;
-- trasformare le checklist in un piano operativo per il tuo team;
-- confrontare gli strumenti o le architetture citate;
-- proporre esercizi pratici basati sul tuo stack reale.
+Il capitolo approfondisce il context engineering come disciplina centrale dell'agentic software engineering. La qualita' di un agente dipende dalla qualita' del contesto: documentazione, istruzioni persistenti, esempi, RAG, indicizzazione e gestione dei token.
 
-## Sintesi esecutiva
+## Prerequisiti
 
-Questo capitolo approfondisce **Context Engineering** con un taglio pratico. L'obiettivo non e' memorizzare definizioni, ma costruire un modello mentale utilizzabile: quando usare un coding agent, quali limiti aspettarsi, come preparare contesto e strumenti, come verificare il risultato e come portare queste pratiche in ambienti professionali.
+- Conoscenza di repository software
+- Esperienza con README e documentazione tecnica
+- Nozioni base di ricerca testuale
 
+## Risultati di apprendimento
 
-## Obiettivi del modulo
+- Progettare repository AI-ready
+- Scrivere istruzioni persistenti efficaci
+- Valutare RAG e indicizzazione del codice
+- Ridurre allucinazioni tramite contesto verificabile
 
-### Approfondimento operativo
+## Inquadramento teorico
 
-Questo argomento va letto come una competenza di progettazione del lavoro. Un coding agent produce valore quando riceve un obiettivo chiaro, contesto sufficiente, strumenti sicuri e criteri di verifica. Se manca uno di questi elementi, l'agente puo' sembrare produttivo ma generare debito tecnico.
+Questo capitolo affronta **Context Engineering** con un'impostazione sistematica. L'agentic software engineering non deve essere confuso con l'uso occasionale di una chat generativa: e' una disciplina di progettazione del lavoro software in cui modelli linguistici, strumenti, contesto, policy e verifiche formano un sistema. La competenza richiesta allo sviluppatore non diminuisce; cambia collocazione. Meno tempo viene speso su operazioni ripetitive, piu' tempo deve essere investito in specificazione, controllo, architettura e responsabilita'.
 
-### Esempio pratico
+Un principio accompagnera' l'intero corso: l'affidabilita' di un agente non e' una proprieta' puramente interna al modello. E' una proprieta' emergente dell'intero ambiente: qualita' del repository, chiarezza delle istruzioni, potenza e limiti dei tool, disponibilita' di test, auditabilita' e competenza del supervisore umano.
 
-Trasforma sempre richieste vaghe in task operativi. Invece di "sistema questa parte", formula: cosa deve cambiare, cosa non deve cambiare, quali file o layer sono coinvolti, quali test devono passare e quale output finale vuoi ricevere.
-
-### Errori comuni
-
-Delegare troppo presto, non leggere il diff, non eseguire test, ignorare i limiti del contesto, dare accesso a tool troppo potenti e confondere una risposta fluida con una risposta verificata.
-
-
-- Capire i concetti essenziali di Context Engineering.
-- Applicarli in un workflow di sviluppo reale.
-- Riconoscere rischi, limiti e verifiche necessarie.
-
-## Perche il context engineering e piu importante del prompt
-
-### Approfondimento operativo
-
-Il context engineering e' il lavoro di progettare cio' che l'agente vede prima di agire. Un repository AI-ready riduce interpretazioni arbitrarie: README chiaro, istruzioni persistenti, documentazione architetturale, script test, esempi di stile e policy di sicurezza. Questo vale piu' di un prompt brillante scritto all'ultimo minuto.
-
-### Esempio pratico
-
-Un file AGENTS.md efficace dice: quali comandi usare, quali comandi evitare, come sono organizzati i layer, quali test eseguire, come gestire errori e quali modifiche richiedono approvazione. Se queste informazioni mancano, l'agente riempie i vuoti con pattern generici.
-
-### Domanda chiave
-
-Se un nuovo sviluppatore entrasse oggi nel repository, riuscirebbe a fare una modifica sicura in due ore? Se la risposta e' no, anche l'agente avra' problemi.
-
-
-Il contesto e' il carburante dell'agente. Un prompt brillante su contesto sbagliato produce codice sbagliato. Devi progettare README, AGENTS.md, documentazione architetturale, script test, esempi e vincoli in modo che l'agente non debba indovinare.
-
-**Checklist pratica:**
-
-- Qual e' l'obiettivo verificabile?
-- Quale contesto serve davvero all'agente?
-- Quali tool puo' usare e quali richiedono approvazione?
-- Quali test o controlli dimostrano che il risultato e' corretto?
-- Quali rischi residui devono essere dichiarati a un reviewer umano?
-
-## Come strutturare un repository per gli agenti
-
-### Approfondimento operativo
-
-Questo argomento va letto come una competenza di progettazione del lavoro. Un coding agent produce valore quando riceve un obiettivo chiaro, contesto sufficiente, strumenti sicuri e criteri di verifica. Se manca uno di questi elementi, l'agente puo' sembrare produttivo ma generare debito tecnico.
-
-### Esempio pratico
-
-Trasforma sempre richieste vaghe in task operativi. Invece di "sistema questa parte", formula: cosa deve cambiare, cosa non deve cambiare, quali file o layer sono coinvolti, quali test devono passare e quale output finale vuoi ricevere.
-
-### Errori comuni
-
-Delegare troppo presto, non leggere il diff, non eseguire test, ignorare i limiti del contesto, dare accesso a tool troppo potenti e confondere una risposta fluida con una risposta verificata.
-
-
-Questo tema va trattato in modo operativo: definisci obiettivo, contesto, strumenti ammessi, vincoli, criteri di accettazione e verifica. Per uno sviluppatore, la competenza non sta nel chiedere all'AI di 'fare meglio', ma nel trasformare lavoro ambiguo in passi verificabili. Chiedi sempre file coinvolti, motivazione tecnica, test e rischi residui.
-
-**Checklist pratica:**
-
-- Qual e' l'obiettivo verificabile?
-- Quale contesto serve davvero all'agente?
-- Quali tool puo' usare e quali richiedono approvazione?
-- Quali test o controlli dimostrano che il risultato e' corretto?
-- Quali rischi residui devono essere dichiarati a un reviewer umano?
-
-## README efficaci
-
-### Approfondimento operativo
-
-Il context engineering e' il lavoro di progettare cio' che l'agente vede prima di agire. Un repository AI-ready riduce interpretazioni arbitrarie: README chiaro, istruzioni persistenti, documentazione architetturale, script test, esempi di stile e policy di sicurezza. Questo vale piu' di un prompt brillante scritto all'ultimo minuto.
-
-### Esempio pratico
-
-Un file AGENTS.md efficace dice: quali comandi usare, quali comandi evitare, come sono organizzati i layer, quali test eseguire, come gestire errori e quali modifiche richiedono approvazione. Se queste informazioni mancano, l'agente riempie i vuoti con pattern generici.
-
-### Domanda chiave
-
-Se un nuovo sviluppatore entrasse oggi nel repository, riuscirebbe a fare una modifica sicura in due ore? Se la risposta e' no, anche l'agente avra' problemi.
-
-
-Un README efficace per agenti spiega cosa fa il progetto, stack, setup, comandi test, architettura breve, convenzioni e troubleshooting. Deve essere scritto per umani e agenti: chiaro, aggiornato, con comandi copiabili e senza segreti.
-
-**Checklist pratica:**
-
-- Qual e' l'obiettivo verificabile?
-- Quale contesto serve davvero all'agente?
-- Quali tool puo' usare e quali richiedono approvazione?
-- Quali test o controlli dimostrano che il risultato e' corretto?
-- Quali rischi residui devono essere dichiarati a un reviewer umano?
-
-## AGENTS.md e CLAUDE.md
-
-### Approfondimento operativo
-
-Il context engineering e' il lavoro di progettare cio' che l'agente vede prima di agire. Un repository AI-ready riduce interpretazioni arbitrarie: README chiaro, istruzioni persistenti, documentazione architetturale, script test, esempi di stile e policy di sicurezza. Questo vale piu' di un prompt brillante scritto all'ultimo minuto.
-
-### Esempio pratico
-
-Un file AGENTS.md efficace dice: quali comandi usare, quali comandi evitare, come sono organizzati i layer, quali test eseguire, come gestire errori e quali modifiche richiedono approvazione. Se queste informazioni mancano, l'agente riempie i vuoti con pattern generici.
-
-### Domanda chiave
-
-Se un nuovo sviluppatore entrasse oggi nel repository, riuscirebbe a fare una modifica sicura in due ore? Se la risposta e' no, anche l'agente avra' problemi.
-
-
-AGENTS.md e CLAUDE.md sono istruzioni persistenti. Devono contenere comandi ufficiali, regole architetturali, policy di sicurezza, stile test e limiti di autonomia. Sono il modo piu' economico per migliorare stabilmente il comportamento degli agenti su un repository.
-
-**Checklist pratica:**
-
-- Qual e' l'obiettivo verificabile?
-- Quale contesto serve davvero all'agente?
-- Quali tool puo' usare e quali richiedono approvazione?
-- Quali test o controlli dimostrano che il risultato e' corretto?
-- Quali rischi residui devono essere dichiarati a un reviewer umano?
-
-## Prompt persistenti
-
-### Approfondimento operativo
-
-Questo argomento va letto come una competenza di progettazione del lavoro. Un coding agent produce valore quando riceve un obiettivo chiaro, contesto sufficiente, strumenti sicuri e criteri di verifica. Se manca uno di questi elementi, l'agente puo' sembrare produttivo ma generare debito tecnico.
-
-### Esempio pratico
-
-Trasforma sempre richieste vaghe in task operativi. Invece di "sistema questa parte", formula: cosa deve cambiare, cosa non deve cambiare, quali file o layer sono coinvolti, quali test devono passare e quale output finale vuoi ricevere.
-
-### Errori comuni
-
-Delegare troppo presto, non leggere il diff, non eseguire test, ignorare i limiti del contesto, dare accesso a tool troppo potenti e confondere una risposta fluida con una risposta verificata.
-
-
-Questo tema va trattato in modo operativo: definisci obiettivo, contesto, strumenti ammessi, vincoli, criteri di accettazione e verifica. Per uno sviluppatore, la competenza non sta nel chiedere all'AI di 'fare meglio', ma nel trasformare lavoro ambiguo in passi verificabili. Chiedi sempre file coinvolti, motivazione tecnica, test e rischi residui.
-
-**Checklist pratica:**
-
-- Qual e' l'obiettivo verificabile?
-- Quale contesto serve davvero all'agente?
-- Quali tool puo' usare e quali richiedono approvazione?
-- Quali test o controlli dimostrano che il risultato e' corretto?
-- Quali rischi residui devono essere dichiarati a un reviewer umano?
-
-## Knowledge injection
-
-### Approfondimento operativo
-
-Questo argomento va letto come una competenza di progettazione del lavoro. Un coding agent produce valore quando riceve un obiettivo chiaro, contesto sufficiente, strumenti sicuri e criteri di verifica. Se manca uno di questi elementi, l'agente puo' sembrare produttivo ma generare debito tecnico.
-
-### Esempio pratico
-
-Trasforma sempre richieste vaghe in task operativi. Invece di "sistema questa parte", formula: cosa deve cambiare, cosa non deve cambiare, quali file o layer sono coinvolti, quali test devono passare e quale output finale vuoi ricevere.
-
-### Errori comuni
-
-Delegare troppo presto, non leggere il diff, non eseguire test, ignorare i limiti del contesto, dare accesso a tool troppo potenti e confondere una risposta fluida con una risposta verificata.
-
-
-Questo tema va trattato in modo operativo: definisci obiettivo, contesto, strumenti ammessi, vincoli, criteri di accettazione e verifica. Per uno sviluppatore, la competenza non sta nel chiedere all'AI di 'fare meglio', ma nel trasformare lavoro ambiguo in passi verificabili. Chiedi sempre file coinvolti, motivazione tecnica, test e rischi residui.
-
-**Checklist pratica:**
-
-- Qual e' l'obiettivo verificabile?
-- Quale contesto serve davvero all'agente?
-- Quali tool puo' usare e quali richiedono approvazione?
-- Quali test o controlli dimostrano che il risultato e' corretto?
-- Quali rischi residui devono essere dichiarati a un reviewer umano?
-
-## Retrieval Augmented Generation (RAG)
-
-### Approfondimento operativo
-
-Questo argomento va letto come una competenza di progettazione del lavoro. Un coding agent produce valore quando riceve un obiettivo chiaro, contesto sufficiente, strumenti sicuri e criteri di verifica. Se manca uno di questi elementi, l'agente puo' sembrare produttivo ma generare debito tecnico.
-
-### Esempio pratico
-
-Trasforma sempre richieste vaghe in task operativi. Invece di "sistema questa parte", formula: cosa deve cambiare, cosa non deve cambiare, quali file o layer sono coinvolti, quali test devono passare e quale output finale vuoi ricevere.
-
-### Errori comuni
-
-Delegare troppo presto, non leggere il diff, non eseguire test, ignorare i limiti del contesto, dare accesso a tool troppo potenti e confondere una risposta fluida con una risposta verificata.
-
-
-Questo tema va trattato in modo operativo: definisci obiettivo, contesto, strumenti ammessi, vincoli, criteri di accettazione e verifica. Per uno sviluppatore, la competenza non sta nel chiedere all'AI di 'fare meglio', ma nel trasformare lavoro ambiguo in passi verificabili. Chiedi sempre file coinvolti, motivazione tecnica, test e rischi residui.
-
-**Checklist pratica:**
-
-- Qual e' l'obiettivo verificabile?
-- Quale contesto serve davvero all'agente?
-- Quali tool puo' usare e quali richiedono approvazione?
-- Quali test o controlli dimostrano che il risultato e' corretto?
-- Quali rischi residui devono essere dichiarati a un reviewer umano?
-
-## Indicizzazione del codice
-
-### Approfondimento operativo
-
-Questo argomento va letto come una competenza di progettazione del lavoro. Un coding agent produce valore quando riceve un obiettivo chiaro, contesto sufficiente, strumenti sicuri e criteri di verifica. Se manca uno di questi elementi, l'agente puo' sembrare produttivo ma generare debito tecnico.
-
-### Esempio pratico
-
-Trasforma sempre richieste vaghe in task operativi. Invece di "sistema questa parte", formula: cosa deve cambiare, cosa non deve cambiare, quali file o layer sono coinvolti, quali test devono passare e quale output finale vuoi ricevere.
-
-### Errori comuni
-
-Delegare troppo presto, non leggere il diff, non eseguire test, ignorare i limiti del contesto, dare accesso a tool troppo potenti e confondere una risposta fluida con una risposta verificata.
-
-
-Questo tema va trattato in modo operativo: definisci obiettivo, contesto, strumenti ammessi, vincoli, criteri di accettazione e verifica. Per uno sviluppatore, la competenza non sta nel chiedere all'AI di 'fare meglio', ma nel trasformare lavoro ambiguo in passi verificabili. Chiedi sempre file coinvolti, motivazione tecnica, test e rischi residui.
-
-**Checklist pratica:**
-
-- Qual e' l'obiettivo verificabile?
-- Quale contesto serve davvero all'agente?
-- Quali tool puo' usare e quali richiedono approvazione?
-- Quali test o controlli dimostrano che il risultato e' corretto?
-- Quali rischi residui devono essere dichiarati a un reviewer umano?
-
-## Gestione dei token
-
-### Approfondimento operativo
-
-Questo argomento va letto come una competenza di progettazione del lavoro. Un coding agent produce valore quando riceve un obiettivo chiaro, contesto sufficiente, strumenti sicuri e criteri di verifica. Se manca uno di questi elementi, l'agente puo' sembrare produttivo ma generare debito tecnico.
-
-### Esempio pratico
-
-Trasforma sempre richieste vaghe in task operativi. Invece di "sistema questa parte", formula: cosa deve cambiare, cosa non deve cambiare, quali file o layer sono coinvolti, quali test devono passare e quale output finale vuoi ricevere.
-
-### Errori comuni
-
-Delegare troppo presto, non leggere il diff, non eseguire test, ignorare i limiti del contesto, dare accesso a tool troppo potenti e confondere una risposta fluida con una risposta verificata.
-
-
-Questo tema va trattato in modo operativo: definisci obiettivo, contesto, strumenti ammessi, vincoli, criteri di accettazione e verifica. Per uno sviluppatore, la competenza non sta nel chiedere all'AI di 'fare meglio', ma nel trasformare lavoro ambiguo in passi verificabili. Chiedi sempre file coinvolti, motivazione tecnica, test e rischi residui.
-
-**Checklist pratica:**
-
-- Qual e' l'obiettivo verificabile?
-- Quale contesto serve davvero all'agente?
-- Quali tool puo' usare e quali richiedono approvazione?
-- Quali test o controlli dimostrano che il risultato e' corretto?
-- Quali rischi residui devono essere dichiarati a un reviewer umano?
-
-## Tecniche anti-allucinazione
-
-### Approfondimento operativo
-
-Questo argomento va letto come una competenza di progettazione del lavoro. Un coding agent produce valore quando riceve un obiettivo chiaro, contesto sufficiente, strumenti sicuri e criteri di verifica. Se manca uno di questi elementi, l'agente puo' sembrare produttivo ma generare debito tecnico.
-
-### Esempio pratico
-
-Trasforma sempre richieste vaghe in task operativi. Invece di "sistema questa parte", formula: cosa deve cambiare, cosa non deve cambiare, quali file o layer sono coinvolti, quali test devono passare e quale output finale vuoi ricevere.
-
-### Errori comuni
-
-Delegare troppo presto, non leggere il diff, non eseguire test, ignorare i limiti del contesto, dare accesso a tool troppo potenti e confondere una risposta fluida con una risposta verificata.
-
-
-Questo tema va trattato in modo operativo: definisci obiettivo, contesto, strumenti ammessi, vincoli, criteri di accettazione e verifica. Per uno sviluppatore, la competenza non sta nel chiedere all'AI di 'fare meglio', ma nel trasformare lavoro ambiguo in passi verificabili. Chiedi sempre file coinvolti, motivazione tecnica, test e rischi residui.
-
-**Checklist pratica:**
-
-- Qual e' l'obiettivo verificabile?
-- Quale contesto serve davvero all'agente?
-- Quali tool puo' usare e quali richiedono approvazione?
-- Quali test o controlli dimostrano che il risultato e' corretto?
-- Quali rischi residui devono essere dichiarati a un reviewer umano?
-
-## Esercizio del modulo
-
-### Approfondimento operativo
-
-Questo argomento va letto come una competenza di progettazione del lavoro. Un coding agent produce valore quando riceve un obiettivo chiaro, contesto sufficiente, strumenti sicuri e criteri di verifica. Se manca uno di questi elementi, l'agente puo' sembrare produttivo ma generare debito tecnico.
-
-### Esempio pratico
-
-Trasforma sempre richieste vaghe in task operativi. Invece di "sistema questa parte", formula: cosa deve cambiare, cosa non deve cambiare, quali file o layer sono coinvolti, quali test devono passare e quale output finale vuoi ricevere.
-
-### Errori comuni
-
-Delegare troppo presto, non leggere il diff, non eseguire test, ignorare i limiti del contesto, dare accesso a tool troppo potenti e confondere una risposta fluida con una risposta verificata.
-
-
-Scegli un repository reale o demo. Formula un task piccolo ma completo usando questo template:
+## Modello concettuale
 
 ```text
-Obiettivo: ...
-Contesto: ...
-Vincoli: ...
-Tool ammessi: ...
-Verifica obbligatoria: ...
-Output atteso: file modificati, test eseguiti, rischi residui.
+obiettivo umano
+  -> specifica operativa
+  -> selezione del contesto
+  -> piano dell'agente
+  -> uso controllato dei tool
+  -> osservazione dei risultati
+  -> revisione e verifica
+  -> decisione umana responsabile
 ```
 
+Il modello evidenzia che l'agente non e' un sostituto integrale del processo di sviluppo. E' un acceleratore cognitivo e operativo che deve essere inserito in un sistema di controllo.
 
-## Domande guida per NotebookLM
+## 1. Perche il context engineering e piu importante del prompt
 
-- Spiegami Modulo 6 -- Context Engineering con esempi da sviluppatore backend enterprise.
-- Quali concetti devo padroneggiare prima di passare al capitolo successivo?
-- Crea 10 flashcard con domanda e risposta.
-- Genera 5 domande da colloquio su questo capitolo, con risposta ideale.
-- Trasforma le checklist in un piano di studio di 7 giorni.
-- Quali rischi pratici dovrei ricordare in un contesto aziendale?
+Il tema "Perche il context engineering e piu importante del prompt" va interpretato all'interno del capitolo "Context Engineering" come componente di un sistema agentico piu' ampio. In un corso universitario non e' sufficiente conoscere la definizione nominale: occorre comprenderne funzione, vincoli, relazioni con gli altri componenti e criteri di valutazione.
 
-## Mini-lab di consolidamento
+La domanda didattica fondamentale e': quale evidenza permette di dire che questo componente migliora il processo di sviluppo? La risposta deve includere qualita' del codice, sicurezza, tracciabilita', costo, esperienza dello sviluppatore e possibilita' di verifica indipendente.
 
-Scegli un repository piccolo o un progetto demo. Scrivi un task agentico usando questo formato:
+### Implicazioni per la pratica
 
-```text
-Obiettivo: ...
-Contesto disponibile: ...
-Vincoli tecnici: ...
-Tool ammessi: ...
-Criteri di accettazione: ...
-Verifica obbligatoria: ...
-Rischi da dichiarare: ...
-```
+Dal punto di vista operativo, lo studente deve chiedersi quali assunzioni vengono introdotte, quali evidenze possono confermarle e quali limiti vanno comunicati a un reviewer umano. Ogni applicazione professionale dovrebbe produrre almeno tre artefatti: una specifica del task, un diff o output controllabile e una prova di verifica.
 
-Poi chiedi a NotebookLM di valutare se il task e' abbastanza chiaro per un coding agent.
+### Criteri di valutazione
+
+- Correttezza rispetto al requisito, non solo plausibilita' del codice.
+- Aderenza alle convenzioni del progetto e ai vincoli architetturali.
+- Minimizzazione del rischio tramite test, review e tracciabilita'.
+- Chiarezza nella dichiarazione di cio' che non e' stato verificato.
+
+## 2. Come strutturare un repository per gli agenti
+
+L'analisi del repository precede ogni modifica responsabile. Un agente deve identificare linguaggi, package manager, struttura dei moduli, test, CI, convenzioni, documentazione e dipendenze. Senza questa fase, il rischio e' applicare pattern generici a un sistema specifico.
+
+La comprensione architetturale non richiede che l'agente 'veda tutto' simultaneamente. Richiede una rappresentazione utile: layer, flussi, contratti pubblici, dipendenze critiche e test di copertura. Il dependency graph consente di stimare impatto prima del diff.
+
+### Implicazioni per la pratica
+
+Dal punto di vista operativo, lo studente deve chiedersi quali assunzioni vengono introdotte, quali evidenze possono confermarle e quali limiti vanno comunicati a un reviewer umano. Ogni applicazione professionale dovrebbe produrre almeno tre artefatti: una specifica del task, un diff o output controllabile e una prova di verifica.
+
+### Criteri di valutazione
+
+- Correttezza rispetto al requisito, non solo plausibilita' del codice.
+- Aderenza alle convenzioni del progetto e ai vincoli architetturali.
+- Minimizzazione del rischio tramite test, review e tracciabilita'.
+- Chiarezza nella dichiarazione di cio' che non e' stato verificato.
+
+## 3. README efficaci
+
+La documentazione persistente e' memoria istituzionale per umani e agenti. README, AGENTS.md, CLAUDE.md e istruzioni equivalenti devono specificare setup, comandi, convenzioni, policy, test e limiti di autonomia. Un file di istruzioni non aggiornato e' peggio di nessun file: produce sicurezza apparente.
+
+La forma deve essere concreta. Frasi come 'scrivi codice pulito' sono inutili; indicazioni come 'usa constructor injection', 'non modificare schema DB senza approvazione', 'esegui mvn test -DskipITs per test veloci' orientano realmente il comportamento.
+
+### Implicazioni per la pratica
+
+Dal punto di vista operativo, lo studente deve chiedersi quali assunzioni vengono introdotte, quali evidenze possono confermarle e quali limiti vanno comunicati a un reviewer umano. Ogni applicazione professionale dovrebbe produrre almeno tre artefatti: una specifica del task, un diff o output controllabile e una prova di verifica.
+
+### Criteri di valutazione
+
+- Correttezza rispetto al requisito, non solo plausibilita' del codice.
+- Aderenza alle convenzioni del progetto e ai vincoli architetturali.
+- Minimizzazione del rischio tramite test, review e tracciabilita'.
+- Chiarezza nella dichiarazione di cio' che non e' stato verificato.
+
+## 4. AGENTS.md e CLAUDE.md
+
+La documentazione persistente e' memoria istituzionale per umani e agenti. README, AGENTS.md, CLAUDE.md e istruzioni equivalenti devono specificare setup, comandi, convenzioni, policy, test e limiti di autonomia. Un file di istruzioni non aggiornato e' peggio di nessun file: produce sicurezza apparente.
+
+La forma deve essere concreta. Frasi come 'scrivi codice pulito' sono inutili; indicazioni come 'usa constructor injection', 'non modificare schema DB senza approvazione', 'esegui mvn test -DskipITs per test veloci' orientano realmente il comportamento.
+
+### Implicazioni per la pratica
+
+Dal punto di vista operativo, lo studente deve chiedersi quali assunzioni vengono introdotte, quali evidenze possono confermarle e quali limiti vanno comunicati a un reviewer umano. Ogni applicazione professionale dovrebbe produrre almeno tre artefatti: una specifica del task, un diff o output controllabile e una prova di verifica.
+
+### Criteri di valutazione
+
+- Correttezza rispetto al requisito, non solo plausibilita' del codice.
+- Aderenza alle convenzioni del progetto e ai vincoli architetturali.
+- Minimizzazione del rischio tramite test, review e tracciabilita'.
+- Chiarezza nella dichiarazione di cio' che non e' stato verificato.
+
+## 5. Prompt persistenti
+
+La documentazione persistente e' memoria istituzionale per umani e agenti. README, AGENTS.md, CLAUDE.md e istruzioni equivalenti devono specificare setup, comandi, convenzioni, policy, test e limiti di autonomia. Un file di istruzioni non aggiornato e' peggio di nessun file: produce sicurezza apparente.
+
+La forma deve essere concreta. Frasi come 'scrivi codice pulito' sono inutili; indicazioni come 'usa constructor injection', 'non modificare schema DB senza approvazione', 'esegui mvn test -DskipITs per test veloci' orientano realmente il comportamento.
+
+### Implicazioni per la pratica
+
+Dal punto di vista operativo, lo studente deve chiedersi quali assunzioni vengono introdotte, quali evidenze possono confermarle e quali limiti vanno comunicati a un reviewer umano. Ogni applicazione professionale dovrebbe produrre almeno tre artefatti: una specifica del task, un diff o output controllabile e una prova di verifica.
+
+### Criteri di valutazione
+
+- Correttezza rispetto al requisito, non solo plausibilita' del codice.
+- Aderenza alle convenzioni del progetto e ai vincoli architetturali.
+- Minimizzazione del rischio tramite test, review e tracciabilita'.
+- Chiarezza nella dichiarazione di cio' che non e' stato verificato.
+
+## 6. Knowledge injection
+
+RAG e indicizzazione permettono di recuperare informazione pertinente da documenti, codice, issue, PR e runbook. Per il codice, ricerca testuale, AST, language server e embeddings hanno proprieta' diverse: la ricerca simbolica e' precisa sui riferimenti, gli embeddings sono utili per similarita' semantica.
+
+Il problema principale non e' soltanto recuperare informazione, ma recuperare informazione corretta, aggiornata e autorizzata. Metadata, versioning, filtri di accesso e ranking sono parte del sistema.
+
+### Implicazioni per la pratica
+
+Dal punto di vista operativo, lo studente deve chiedersi quali assunzioni vengono introdotte, quali evidenze possono confermarle e quali limiti vanno comunicati a un reviewer umano. Ogni applicazione professionale dovrebbe produrre almeno tre artefatti: una specifica del task, un diff o output controllabile e una prova di verifica.
+
+### Criteri di valutazione
+
+- Correttezza rispetto al requisito, non solo plausibilita' del codice.
+- Aderenza alle convenzioni del progetto e ai vincoli architetturali.
+- Minimizzazione del rischio tramite test, review e tracciabilita'.
+- Chiarezza nella dichiarazione di cio' che non e' stato verificato.
+
+## 7. Retrieval Augmented Generation (RAG)
+
+RAG e indicizzazione permettono di recuperare informazione pertinente da documenti, codice, issue, PR e runbook. Per il codice, ricerca testuale, AST, language server e embeddings hanno proprieta' diverse: la ricerca simbolica e' precisa sui riferimenti, gli embeddings sono utili per similarita' semantica.
+
+Il problema principale non e' soltanto recuperare informazione, ma recuperare informazione corretta, aggiornata e autorizzata. Metadata, versioning, filtri di accesso e ranking sono parte del sistema.
+
+### Implicazioni per la pratica
+
+Dal punto di vista operativo, lo studente deve chiedersi quali assunzioni vengono introdotte, quali evidenze possono confermarle e quali limiti vanno comunicati a un reviewer umano. Ogni applicazione professionale dovrebbe produrre almeno tre artefatti: una specifica del task, un diff o output controllabile e una prova di verifica.
+
+### Criteri di valutazione
+
+- Correttezza rispetto al requisito, non solo plausibilita' del codice.
+- Aderenza alle convenzioni del progetto e ai vincoli architetturali.
+- Minimizzazione del rischio tramite test, review e tracciabilita'.
+- Chiarezza nella dichiarazione di cio' che non e' stato verificato.
+
+## 8. Indicizzazione del codice
+
+RAG e indicizzazione permettono di recuperare informazione pertinente da documenti, codice, issue, PR e runbook. Per il codice, ricerca testuale, AST, language server e embeddings hanno proprieta' diverse: la ricerca simbolica e' precisa sui riferimenti, gli embeddings sono utili per similarita' semantica.
+
+Il problema principale non e' soltanto recuperare informazione, ma recuperare informazione corretta, aggiornata e autorizzata. Metadata, versioning, filtri di accesso e ranking sono parte del sistema.
+
+### Implicazioni per la pratica
+
+Dal punto di vista operativo, lo studente deve chiedersi quali assunzioni vengono introdotte, quali evidenze possono confermarle e quali limiti vanno comunicati a un reviewer umano. Ogni applicazione professionale dovrebbe produrre almeno tre artefatti: una specifica del task, un diff o output controllabile e una prova di verifica.
+
+### Criteri di valutazione
+
+- Correttezza rispetto al requisito, non solo plausibilita' del codice.
+- Aderenza alle convenzioni del progetto e ai vincoli architetturali.
+- Minimizzazione del rischio tramite test, review e tracciabilita'.
+- Chiarezza nella dichiarazione di cio' che non e' stato verificato.
+
+## 9. Gestione dei token
+
+La context window definisce la quantita' massima di informazione che il modello puo' considerare in una singola interazione. Essa comprende istruzioni, cronologia, file, output dei tool e risposta generata. I token sono l'unita' computazionale di tale spazio; non coincidono perfettamente con parole o caratteri.
+
+Il limite non e' solo quantitativo. Un contesto ampio ma rumoroso degrada la qualita' perche' aumenta competizione tra segnali rilevanti e irrilevanti. Il context engineering consiste nel selezionare, comprimere e ordinare informazione in modo che il modello riceva cio' che serve e non cio' che distrae.
+
+### Implicazioni per la pratica
+
+Dal punto di vista operativo, lo studente deve chiedersi quali assunzioni vengono introdotte, quali evidenze possono confermarle e quali limiti vanno comunicati a un reviewer umano. Ogni applicazione professionale dovrebbe produrre almeno tre artefatti: una specifica del task, un diff o output controllabile e una prova di verifica.
+
+### Criteri di valutazione
+
+- Correttezza rispetto al requisito, non solo plausibilita' del codice.
+- Aderenza alle convenzioni del progetto e ai vincoli architetturali.
+- Minimizzazione del rischio tramite test, review e tracciabilita'.
+- Chiarezza nella dichiarazione di cio' che non e' stato verificato.
+
+## 10. Tecniche anti-allucinazione
+
+Nel DevOps, gli agenti aiutano a interpretare log, correggere pipeline, generare changelog, analizzare incident e proporre modifiche IaC. Tuttavia l'ambiente e' ad alto impatto: una modifica errata puo' consumare risorse, esporre dati o interrompere servizio.
+
+La regola operativa e' gate progressivo. Lettura e analisi possono essere autonome; modifiche a pipeline richiedono PR; apply su infrastruttura e deploy produzione richiedono approvazione, rollback e osservabilita'.
+
+### Implicazioni per la pratica
+
+Dal punto di vista operativo, lo studente deve chiedersi quali assunzioni vengono introdotte, quali evidenze possono confermarle e quali limiti vanno comunicati a un reviewer umano. Ogni applicazione professionale dovrebbe produrre almeno tre artefatti: una specifica del task, un diff o output controllabile e una prova di verifica.
+
+### Criteri di valutazione
+
+- Correttezza rispetto al requisito, non solo plausibilita' del codice.
+- Aderenza alle convenzioni del progetto e ai vincoli architetturali.
+- Minimizzazione del rischio tramite test, review e tracciabilita'.
+- Chiarezza nella dichiarazione di cio' che non e' stato verificato.
+
+## Caso di studio
+
+Due team usano lo stesso modello sullo stesso task. Nel primo repository mancano test, README e convenzioni; nel secondo ci sono AGENTS.md, script standard e architettura documentata. Il secondo agente produce un risultato migliore non perche' il modello sia diverso, ma perche' il sistema informativo e' migliore.
+
+### Analisi del caso
+
+Il caso mostra che l'adozione di agenti non e' un problema meramente tecnico. Essa modifica responsabilita', tempi, interfacce di lavoro e criteri di qualita'. In una valutazione universitaria, la soluzione proposta deve essere giudicata non soltanto per funzionamento immediato, ma per manutenibilita', sicurezza, spiegabilita' e trasferibilita' ad altri contesti.
+
+## Errori comuni
+
+- Confondere output fluido con output corretto.
+- Delegare task ambigui senza criteri di accettazione.
+- Usare tool potenti senza least privilege e logging.
+- Non distinguere prototipo, codice di produzione e codice regolato.
+- Misurare la produttivita' solo in righe di codice o velocita' apparente.
+
+## Esercizi
+
+1. Scrivere un AGENTS.md per un progetto Spring Boot.
+2. Ridurre un prompt lungo in contesto persistente versionato.
+3. Progettare un indice RAG per documentazione tecnica interna.
+
+## Domande di autovalutazione
+
+1. Quale parte del capitolo riguarda il modello linguistico e quale riguarda il sistema che lo circonda?
+2. Quali decisioni devono rimanere sotto responsabilita' umana?
+3. Quali metriche useresti per misurare se l'approccio proposto migliora davvero il processo software?
+4. Quali rischi sarebbero accettabili in un progetto didattico ma non in produzione?
+
+## Riferimenti essenziali
+
+- [OpenAI Codex](https://openai.com/codex/)
+- [OpenAI, Introducing the Codex app](https://openai.com/index/introducing-the-codex-app/)
+- [Anthropic, Claude Code overview](https://docs.anthropic.com/en/docs/claude-code/overview)
+- [GitHub Docs, About GitHub Copilot coding agent](https://docs.github.com/en/copilot/concepts/coding-agent/coding-agent)
+- [VS Code Docs, Using agents in Visual Studio Code](https://code.visualstudio.com/docs/copilot/agents/overview)
+- [Model Context Protocol, Architecture overview](https://modelcontextprotocol.io/docs/learn/architecture)
+- [Model Context Protocol, Specification architecture](https://modelcontextprotocol.io/specification/2025-06-18/architecture)

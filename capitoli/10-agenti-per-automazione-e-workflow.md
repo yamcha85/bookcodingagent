@@ -1,338 +1,252 @@
-# Modulo 10 -- Agenti per Automazione e Workflow
+# Capitolo 10 -- Agenti per Automazione e Workflow
 
-## Come usare questo capitolo con NotebookLM
+**Corso:** Coding Agent e Agentic Software Engineering (edizione 2026)
+**Livello:** universitario / professionalizzante
+**Ultimo aggiornamento:** 23 maggio 2026
 
-Questo file e' progettato per essere caricato singolarmente in NotebookLM. Contiene contesto, spiegazioni, esempi, checklist e domande guida. Dopo il caricamento puoi chiedere a NotebookLM di:
+## Abstract
 
-- spiegarti il capitolo come se fossi uno sviluppatore esperto ma nuovo al mondo AI;
-- creare una mappa concettuale dei concetti chiave;
-- generare quiz, flashcard e domande di colloquio;
-- trasformare le checklist in un piano operativo per il tuo team;
-- confrontare gli strumenti o le architetture citate;
-- proporre esercizi pratici basati sul tuo stack reale.
+Il capitolo colloca i coding agent nel piu' ampio ecosistema dell'automazione: n8n, UiPath, LangChain, LangGraph, orchestrazione, human-in-the-loop, retry, fallback e agenti schedulati. L'obiettivo e' distinguere workflow deterministici e autonomia agentica.
 
-## Sintesi esecutiva
+## Prerequisiti
 
-Questo capitolo approfondisce **Agenti per Automazione e Workflow** con un taglio pratico. L'obiettivo non e' memorizzare definizioni, ma costruire un modello mentale utilizzabile: quando usare un coding agent, quali limiti aspettarsi, come preparare contesto e strumenti, come verificare il risultato e come portare queste pratiche in ambienti professionali.
+- Concetti di workflow automation
+- Nozioni di API e integrazioni SaaS
+- Esperienza con job schedulati o pipeline
 
+## Risultati di apprendimento
 
-## Obiettivi del modulo
+- Progettare workflow agentici controllabili
+- Scegliere tra workflow grafico e agente autonomo
+- Implementare human-in-the-loop
+- Definire retry, fallback e resilienza
 
-### Approfondimento operativo
+## Inquadramento teorico
 
-Questo argomento va letto come una competenza di progettazione del lavoro. Un coding agent produce valore quando riceve un obiettivo chiaro, contesto sufficiente, strumenti sicuri e criteri di verifica. Se manca uno di questi elementi, l'agente puo' sembrare produttivo ma generare debito tecnico.
+Questo capitolo affronta **Agenti per Automazione e Workflow** con un'impostazione sistematica. L'agentic software engineering non deve essere confuso con l'uso occasionale di una chat generativa: e' una disciplina di progettazione del lavoro software in cui modelli linguistici, strumenti, contesto, policy e verifiche formano un sistema. La competenza richiesta allo sviluppatore non diminuisce; cambia collocazione. Meno tempo viene speso su operazioni ripetitive, piu' tempo deve essere investito in specificazione, controllo, architettura e responsabilita'.
 
-### Esempio pratico
+Un principio accompagnera' l'intero corso: l'affidabilita' di un agente non e' una proprieta' puramente interna al modello. E' una proprieta' emergente dell'intero ambiente: qualita' del repository, chiarezza delle istruzioni, potenza e limiti dei tool, disponibilita' di test, auditabilita' e competenza del supervisore umano.
 
-Trasforma sempre richieste vaghe in task operativi. Invece di "sistema questa parte", formula: cosa deve cambiare, cosa non deve cambiare, quali file o layer sono coinvolti, quali test devono passare e quale output finale vuoi ricevere.
-
-### Errori comuni
-
-Delegare troppo presto, non leggere il diff, non eseguire test, ignorare i limiti del contesto, dare accesso a tool troppo potenti e confondere una risposta fluida con una risposta verificata.
-
-
-- Capire i concetti essenziali di Agenti per Automazione e Workflow.
-- Applicarli in un workflow di sviluppo reale.
-- Riconoscere rischi, limiti e verifiche necessarie.
-
-## n8n
-
-### Approfondimento operativo
-
-Questo argomento va letto come una competenza di progettazione del lavoro. Un coding agent produce valore quando riceve un obiettivo chiaro, contesto sufficiente, strumenti sicuri e criteri di verifica. Se manca uno di questi elementi, l'agente puo' sembrare produttivo ma generare debito tecnico.
-
-### Esempio pratico
-
-Trasforma sempre richieste vaghe in task operativi. Invece di "sistema questa parte", formula: cosa deve cambiare, cosa non deve cambiare, quali file o layer sono coinvolti, quali test devono passare e quale output finale vuoi ricevere.
-
-### Errori comuni
-
-Delegare troppo presto, non leggere il diff, non eseguire test, ignorare i limiti del contesto, dare accesso a tool troppo potenti e confondere una risposta fluida con una risposta verificata.
-
-
-n8n e' utile per collegare agenti a workflow visuali: issue triage, notifiche, approvazioni, report, ticket e integrazioni SaaS. Il punto forte non e' sostituire l'agente, ma incapsulare passi deterministici attorno a decisioni AI controllate.
-
-**Checklist pratica:**
-
-- Qual e' l'obiettivo verificabile?
-- Quale contesto serve davvero all'agente?
-- Quali tool puo' usare e quali richiedono approvazione?
-- Quali test o controlli dimostrano che il risultato e' corretto?
-- Quali rischi residui devono essere dichiarati a un reviewer umano?
-
-## UiPath e agenti AI
-
-### Approfondimento operativo
-
-Nel frontend gli agenti sono forti nel generare componenti, separare stato e view, scrivere test e correggere layout. Ma senza direzione visiva producono UI medie e intercambiabili. Specifica sempre design system, stati, breakpoint, accessibilita', performance e criteri visuali.
-
-### Esempio pratico
-
-Per React: "rifattorizza CheckoutForm separando hook di stato, validazione e rendering; mantieni API pubblica; aggiungi test per errore, submit e loading; verifica navigazione tastiera". Per Flutter: specifica SDK, state management e vincoli mobile.
-
-### Verifica
-
-Screenshot, test accessibilita', test componenti e controllo manuale dei flussi critici restano indispensabili.
-
-
-Nel frontend l'agente accelera componenti, refactoring, test e accessibilita, ma tende a layout generici se non riceve una direzione visiva. Specifica design system, stati, breakpoint, contrasto, navigazione tastiera, performance e criteri visuali verificabili con screenshot o browser automation.
-
-**Checklist pratica:**
-
-- Qual e' l'obiettivo verificabile?
-- Quale contesto serve davvero all'agente?
-- Quali tool puo' usare e quali richiedono approvazione?
-- Quali test o controlli dimostrano che il risultato e' corretto?
-- Quali rischi residui devono essere dichiarati a un reviewer umano?
-
-## Agent orchestration
-
-### Approfondimento operativo
-
-I sistemi multi-agent non sono automaticamente piu' intelligenti. Sono utili quando il lavoro puo' essere diviso in ruoli: planner, implementer, tester, reviewer, security analyst e documentation writer. Il valore e' specializzazione e parallelismo; il costo e' coordinamento.
-
-### Pattern sano
-
-Un orchestratore assegna task piccoli, ogni agente produce output strutturato, un reviewer controlla coerenza e un test runner verifica. La memoria condivisa deve essere sintetica: stato, decisioni, file modificati, blocchi e rischi.
-
-### Anti-pattern
-
-Troppi agenti che discutono senza strumenti e senza criteri di stop. In produzione, meglio pochi agenti con ruoli chiari e verifiche forti.
-
-
-Questo tema va trattato in modo operativo: definisci obiettivo, contesto, strumenti ammessi, vincoli, criteri di accettazione e verifica. Per uno sviluppatore, la competenza non sta nel chiedere all'AI di 'fare meglio', ma nel trasformare lavoro ambiguo in passi verificabili. Chiedi sempre file coinvolti, motivazione tecnica, test e rischi residui.
-
-**Checklist pratica:**
-
-- Qual e' l'obiettivo verificabile?
-- Quale contesto serve davvero all'agente?
-- Quali tool puo' usare e quali richiedono approvazione?
-- Quali test o controlli dimostrano che il risultato e' corretto?
-- Quali rischi residui devono essere dichiarati a un reviewer umano?
-
-## LangChain
-
-### Approfondimento operativo
-
-Questo argomento va letto come una competenza di progettazione del lavoro. Un coding agent produce valore quando riceve un obiettivo chiaro, contesto sufficiente, strumenti sicuri e criteri di verifica. Se manca uno di questi elementi, l'agente puo' sembrare produttivo ma generare debito tecnico.
-
-### Esempio pratico
-
-Trasforma sempre richieste vaghe in task operativi. Invece di "sistema questa parte", formula: cosa deve cambiare, cosa non deve cambiare, quali file o layer sono coinvolti, quali test devono passare e quale output finale vuoi ricevere.
-
-### Errori comuni
-
-Delegare troppo presto, non leggere il diff, non eseguire test, ignorare i limiti del contesto, dare accesso a tool troppo potenti e confondere una risposta fluida con una risposta verificata.
-
-
-Questo tema va trattato in modo operativo: definisci obiettivo, contesto, strumenti ammessi, vincoli, criteri di accettazione e verifica. Per uno sviluppatore, la competenza non sta nel chiedere all'AI di 'fare meglio', ma nel trasformare lavoro ambiguo in passi verificabili. Chiedi sempre file coinvolti, motivazione tecnica, test e rischi residui.
-
-**Checklist pratica:**
-
-- Qual e' l'obiettivo verificabile?
-- Quale contesto serve davvero all'agente?
-- Quali tool puo' usare e quali richiedono approvazione?
-- Quali test o controlli dimostrano che il risultato e' corretto?
-- Quali rischi residui devono essere dichiarati a un reviewer umano?
-
-## LangGraph
-
-### Approfondimento operativo
-
-Questo argomento va letto come una competenza di progettazione del lavoro. Un coding agent produce valore quando riceve un obiettivo chiaro, contesto sufficiente, strumenti sicuri e criteri di verifica. Se manca uno di questi elementi, l'agente puo' sembrare produttivo ma generare debito tecnico.
-
-### Esempio pratico
-
-Trasforma sempre richieste vaghe in task operativi. Invece di "sistema questa parte", formula: cosa deve cambiare, cosa non deve cambiare, quali file o layer sono coinvolti, quali test devono passare e quale output finale vuoi ricevere.
-
-### Errori comuni
-
-Delegare troppo presto, non leggere il diff, non eseguire test, ignorare i limiti del contesto, dare accesso a tool troppo potenti e confondere una risposta fluida con una risposta verificata.
-
-
-LangGraph modella workflow agentici come grafi di stato. E' prezioso quando servono controllo, retry, human approval, persistenza e osservabilita'. Per processi enterprise e' spesso piu' sano di un agente lasciato in un loop libero.
-
-**Checklist pratica:**
-
-- Qual e' l'obiettivo verificabile?
-- Quale contesto serve davvero all'agente?
-- Quali tool puo' usare e quali richiedono approvazione?
-- Quali test o controlli dimostrano che il risultato e' corretto?
-- Quali rischi residui devono essere dichiarati a un reviewer umano?
-
-## Workflow grafici vs agenti autonomi
-
-### Approfondimento operativo
-
-Questo argomento va letto come una competenza di progettazione del lavoro. Un coding agent produce valore quando riceve un obiettivo chiaro, contesto sufficiente, strumenti sicuri e criteri di verifica. Se manca uno di questi elementi, l'agente puo' sembrare produttivo ma generare debito tecnico.
-
-### Esempio pratico
-
-Trasforma sempre richieste vaghe in task operativi. Invece di "sistema questa parte", formula: cosa deve cambiare, cosa non deve cambiare, quali file o layer sono coinvolti, quali test devono passare e quale output finale vuoi ricevere.
-
-### Errori comuni
-
-Delegare troppo presto, non leggere il diff, non eseguire test, ignorare i limiti del contesto, dare accesso a tool troppo potenti e confondere una risposta fluida con una risposta verificata.
-
-
-Questo tema va trattato in modo operativo: definisci obiettivo, contesto, strumenti ammessi, vincoli, criteri di accettazione e verifica. Per uno sviluppatore, la competenza non sta nel chiedere all'AI di 'fare meglio', ma nel trasformare lavoro ambiguo in passi verificabili. Chiedi sempre file coinvolti, motivazione tecnica, test e rischi residui.
-
-**Checklist pratica:**
-
-- Qual e' l'obiettivo verificabile?
-- Quale contesto serve davvero all'agente?
-- Quali tool puo' usare e quali richiedono approvazione?
-- Quali test o controlli dimostrano che il risultato e' corretto?
-- Quali rischi residui devono essere dichiarati a un reviewer umano?
-
-## Sistemi human-in-the-loop
-
-### Approfondimento operativo
-
-Questo argomento va letto come una competenza di progettazione del lavoro. Un coding agent produce valore quando riceve un obiettivo chiaro, contesto sufficiente, strumenti sicuri e criteri di verifica. Se manca uno di questi elementi, l'agente puo' sembrare produttivo ma generare debito tecnico.
-
-### Esempio pratico
-
-Trasforma sempre richieste vaghe in task operativi. Invece di "sistema questa parte", formula: cosa deve cambiare, cosa non deve cambiare, quali file o layer sono coinvolti, quali test devono passare e quale output finale vuoi ricevere.
-
-### Errori comuni
-
-Delegare troppo presto, non leggere il diff, non eseguire test, ignorare i limiti del contesto, dare accesso a tool troppo potenti e confondere una risposta fluida con una risposta verificata.
-
-
-Questo tema va trattato in modo operativo: definisci obiettivo, contesto, strumenti ammessi, vincoli, criteri di accettazione e verifica. Per uno sviluppatore, la competenza non sta nel chiedere all'AI di 'fare meglio', ma nel trasformare lavoro ambiguo in passi verificabili. Chiedi sempre file coinvolti, motivazione tecnica, test e rischi residui.
-
-**Checklist pratica:**
-
-- Qual e' l'obiettivo verificabile?
-- Quale contesto serve davvero all'agente?
-- Quali tool puo' usare e quali richiedono approvazione?
-- Quali test o controlli dimostrano che il risultato e' corretto?
-- Quali rischi residui devono essere dichiarati a un reviewer umano?
-
-## Retry, fallback e resilienza
-
-### Approfondimento operativo
-
-Questo argomento va letto come una competenza di progettazione del lavoro. Un coding agent produce valore quando riceve un obiettivo chiaro, contesto sufficiente, strumenti sicuri e criteri di verifica. Se manca uno di questi elementi, l'agente puo' sembrare produttivo ma generare debito tecnico.
-
-### Esempio pratico
-
-Trasforma sempre richieste vaghe in task operativi. Invece di "sistema questa parte", formula: cosa deve cambiare, cosa non deve cambiare, quali file o layer sono coinvolti, quali test devono passare e quale output finale vuoi ricevere.
-
-### Errori comuni
-
-Delegare troppo presto, non leggere il diff, non eseguire test, ignorare i limiti del contesto, dare accesso a tool troppo potenti e confondere una risposta fluida con una risposta verificata.
-
-
-Questo tema va trattato in modo operativo: definisci obiettivo, contesto, strumenti ammessi, vincoli, criteri di accettazione e verifica. Per uno sviluppatore, la competenza non sta nel chiedere all'AI di 'fare meglio', ma nel trasformare lavoro ambiguo in passi verificabili. Chiedi sempre file coinvolti, motivazione tecnica, test e rischi residui.
-
-**Checklist pratica:**
-
-- Qual e' l'obiettivo verificabile?
-- Quale contesto serve davvero all'agente?
-- Quali tool puo' usare e quali richiedono approvazione?
-- Quali test o controlli dimostrano che il risultato e' corretto?
-- Quali rischi residui devono essere dichiarati a un reviewer umano?
-
-## Agenti schedulati
-
-### Approfondimento operativo
-
-Questo argomento va letto come una competenza di progettazione del lavoro. Un coding agent produce valore quando riceve un obiettivo chiaro, contesto sufficiente, strumenti sicuri e criteri di verifica. Se manca uno di questi elementi, l'agente puo' sembrare produttivo ma generare debito tecnico.
-
-### Esempio pratico
-
-Trasforma sempre richieste vaghe in task operativi. Invece di "sistema questa parte", formula: cosa deve cambiare, cosa non deve cambiare, quali file o layer sono coinvolti, quali test devono passare e quale output finale vuoi ricevere.
-
-### Errori comuni
-
-Delegare troppo presto, non leggere il diff, non eseguire test, ignorare i limiti del contesto, dare accesso a tool troppo potenti e confondere una risposta fluida con una risposta verificata.
-
-
-Questo tema va trattato in modo operativo: definisci obiettivo, contesto, strumenti ammessi, vincoli, criteri di accettazione e verifica. Per uno sviluppatore, la competenza non sta nel chiedere all'AI di 'fare meglio', ma nel trasformare lavoro ambiguo in passi verificabili. Chiedi sempre file coinvolti, motivazione tecnica, test e rischi residui.
-
-**Checklist pratica:**
-
-- Qual e' l'obiettivo verificabile?
-- Quale contesto serve davvero all'agente?
-- Quali tool puo' usare e quali richiedono approvazione?
-- Quali test o controlli dimostrano che il risultato e' corretto?
-- Quali rischi residui devono essere dichiarati a un reviewer umano?
-
-## Multi-tool orchestration
-
-### Approfondimento operativo
-
-I sistemi multi-agent non sono automaticamente piu' intelligenti. Sono utili quando il lavoro puo' essere diviso in ruoli: planner, implementer, tester, reviewer, security analyst e documentation writer. Il valore e' specializzazione e parallelismo; il costo e' coordinamento.
-
-### Pattern sano
-
-Un orchestratore assegna task piccoli, ogni agente produce output strutturato, un reviewer controlla coerenza e un test runner verifica. La memoria condivisa deve essere sintetica: stato, decisioni, file modificati, blocchi e rischi.
-
-### Anti-pattern
-
-Troppi agenti che discutono senza strumenti e senza criteri di stop. In produzione, meglio pochi agenti con ruoli chiari e verifiche forti.
-
-
-Questo tema va trattato in modo operativo: definisci obiettivo, contesto, strumenti ammessi, vincoli, criteri di accettazione e verifica. Per uno sviluppatore, la competenza non sta nel chiedere all'AI di 'fare meglio', ma nel trasformare lavoro ambiguo in passi verificabili. Chiedi sempre file coinvolti, motivazione tecnica, test e rischi residui.
-
-**Checklist pratica:**
-
-- Qual e' l'obiettivo verificabile?
-- Quale contesto serve davvero all'agente?
-- Quali tool puo' usare e quali richiedono approvazione?
-- Quali test o controlli dimostrano che il risultato e' corretto?
-- Quali rischi residui devono essere dichiarati a un reviewer umano?
-
-## Esercizio del modulo
-
-### Approfondimento operativo
-
-Questo argomento va letto come una competenza di progettazione del lavoro. Un coding agent produce valore quando riceve un obiettivo chiaro, contesto sufficiente, strumenti sicuri e criteri di verifica. Se manca uno di questi elementi, l'agente puo' sembrare produttivo ma generare debito tecnico.
-
-### Esempio pratico
-
-Trasforma sempre richieste vaghe in task operativi. Invece di "sistema questa parte", formula: cosa deve cambiare, cosa non deve cambiare, quali file o layer sono coinvolti, quali test devono passare e quale output finale vuoi ricevere.
-
-### Errori comuni
-
-Delegare troppo presto, non leggere il diff, non eseguire test, ignorare i limiti del contesto, dare accesso a tool troppo potenti e confondere una risposta fluida con una risposta verificata.
-
-
-Scegli un repository reale o demo. Formula un task piccolo ma completo usando questo template:
+## Modello concettuale
 
 ```text
-Obiettivo: ...
-Contesto: ...
-Vincoli: ...
-Tool ammessi: ...
-Verifica obbligatoria: ...
-Output atteso: file modificati, test eseguiti, rischi residui.
+obiettivo umano
+  -> specifica operativa
+  -> selezione del contesto
+  -> piano dell'agente
+  -> uso controllato dei tool
+  -> osservazione dei risultati
+  -> revisione e verifica
+  -> decisione umana responsabile
 ```
 
+Il modello evidenzia che l'agente non e' un sostituto integrale del processo di sviluppo. E' un acceleratore cognitivo e operativo che deve essere inserito in un sistema di controllo.
 
-## Domande guida per NotebookLM
+## 1. n8n
 
-- Spiegami Modulo 10 -- Agenti per Automazione e Workflow con esempi da sviluppatore backend enterprise.
-- Quali concetti devo padroneggiare prima di passare al capitolo successivo?
-- Crea 10 flashcard con domanda e risposta.
-- Genera 5 domande da colloquio su questo capitolo, con risposta ideale.
-- Trasforma le checklist in un piano di studio di 7 giorni.
-- Quali rischi pratici dovrei ricordare in un contesto aziendale?
+Workflow e agenti rispondono a problemi diversi. Un workflow deterministico e' preferibile quando il processo e' stabile e auditabile; un agente e' utile quando input e decisioni richiedono interpretazione. Strumenti come n8n e UiPath orchestrano integrazioni, mentre LangChain e LangGraph supportano composizione e controllo di flussi agentici.
 
-## Mini-lab di consolidamento
+LangGraph e' particolarmente rilevante perche' rappresenta lo stato e i passaggi come grafo controllabile. Questo riduce opacita' rispetto a loop autonomi non strutturati e facilita retry, fallback e human-in-the-loop.
 
-Scegli un repository piccolo o un progetto demo. Scrivi un task agentico usando questo formato:
+### Implicazioni per la pratica
 
-```text
-Obiettivo: ...
-Contesto disponibile: ...
-Vincoli tecnici: ...
-Tool ammessi: ...
-Criteri di accettazione: ...
-Verifica obbligatoria: ...
-Rischi da dichiarare: ...
-```
+Dal punto di vista operativo, lo studente deve chiedersi quali assunzioni vengono introdotte, quali evidenze possono confermarle e quali limiti vanno comunicati a un reviewer umano. Ogni applicazione professionale dovrebbe produrre almeno tre artefatti: una specifica del task, un diff o output controllabile e una prova di verifica.
 
-Poi chiedi a NotebookLM di valutare se il task e' abbastanza chiaro per un coding agent.
+### Criteri di valutazione
+
+- Correttezza rispetto al requisito, non solo plausibilita' del codice.
+- Aderenza alle convenzioni del progetto e ai vincoli architetturali.
+- Minimizzazione del rischio tramite test, review e tracciabilita'.
+- Chiarezza nella dichiarazione di cio' che non e' stato verificato.
+
+## 2. UiPath e agenti AI
+
+Workflow e agenti rispondono a problemi diversi. Un workflow deterministico e' preferibile quando il processo e' stabile e auditabile; un agente e' utile quando input e decisioni richiedono interpretazione. Strumenti come n8n e UiPath orchestrano integrazioni, mentre LangChain e LangGraph supportano composizione e controllo di flussi agentici.
+
+LangGraph e' particolarmente rilevante perche' rappresenta lo stato e i passaggi come grafo controllabile. Questo riduce opacita' rispetto a loop autonomi non strutturati e facilita retry, fallback e human-in-the-loop.
+
+### Implicazioni per la pratica
+
+Dal punto di vista operativo, lo studente deve chiedersi quali assunzioni vengono introdotte, quali evidenze possono confermarle e quali limiti vanno comunicati a un reviewer umano. Ogni applicazione professionale dovrebbe produrre almeno tre artefatti: una specifica del task, un diff o output controllabile e una prova di verifica.
+
+### Criteri di valutazione
+
+- Correttezza rispetto al requisito, non solo plausibilita' del codice.
+- Aderenza alle convenzioni del progetto e ai vincoli architetturali.
+- Minimizzazione del rischio tramite test, review e tracciabilita'.
+- Chiarezza nella dichiarazione di cio' che non e' stato verificato.
+
+## 3. Agent orchestration
+
+I sistemi multi-agent distribuiscono lavoro tra ruoli. Il beneficio e' specializzazione; il costo e' coordinamento. Un orchestratore deve assegnare task, mantenere stato, risolvere conflitti e imporre criteri di stop.
+
+La memoria condivisa deve essere sintetica e verificabile: obiettivi, decisioni, file modificati, blocchi e test. Senza struttura, piu' agenti generano rumore conversazionale invece di qualita'.
+
+### Implicazioni per la pratica
+
+Dal punto di vista operativo, lo studente deve chiedersi quali assunzioni vengono introdotte, quali evidenze possono confermarle e quali limiti vanno comunicati a un reviewer umano. Ogni applicazione professionale dovrebbe produrre almeno tre artefatti: una specifica del task, un diff o output controllabile e una prova di verifica.
+
+### Criteri di valutazione
+
+- Correttezza rispetto al requisito, non solo plausibilita' del codice.
+- Aderenza alle convenzioni del progetto e ai vincoli architetturali.
+- Minimizzazione del rischio tramite test, review e tracciabilita'.
+- Chiarezza nella dichiarazione di cio' che non e' stato verificato.
+
+## 4. LangChain
+
+Workflow e agenti rispondono a problemi diversi. Un workflow deterministico e' preferibile quando il processo e' stabile e auditabile; un agente e' utile quando input e decisioni richiedono interpretazione. Strumenti come n8n e UiPath orchestrano integrazioni, mentre LangChain e LangGraph supportano composizione e controllo di flussi agentici.
+
+LangGraph e' particolarmente rilevante perche' rappresenta lo stato e i passaggi come grafo controllabile. Questo riduce opacita' rispetto a loop autonomi non strutturati e facilita retry, fallback e human-in-the-loop.
+
+### Implicazioni per la pratica
+
+Dal punto di vista operativo, lo studente deve chiedersi quali assunzioni vengono introdotte, quali evidenze possono confermarle e quali limiti vanno comunicati a un reviewer umano. Ogni applicazione professionale dovrebbe produrre almeno tre artefatti: una specifica del task, un diff o output controllabile e una prova di verifica.
+
+### Criteri di valutazione
+
+- Correttezza rispetto al requisito, non solo plausibilita' del codice.
+- Aderenza alle convenzioni del progetto e ai vincoli architetturali.
+- Minimizzazione del rischio tramite test, review e tracciabilita'.
+- Chiarezza nella dichiarazione di cio' che non e' stato verificato.
+
+## 5. LangGraph
+
+Workflow e agenti rispondono a problemi diversi. Un workflow deterministico e' preferibile quando il processo e' stabile e auditabile; un agente e' utile quando input e decisioni richiedono interpretazione. Strumenti come n8n e UiPath orchestrano integrazioni, mentre LangChain e LangGraph supportano composizione e controllo di flussi agentici.
+
+LangGraph e' particolarmente rilevante perche' rappresenta lo stato e i passaggi come grafo controllabile. Questo riduce opacita' rispetto a loop autonomi non strutturati e facilita retry, fallback e human-in-the-loop.
+
+### Implicazioni per la pratica
+
+Dal punto di vista operativo, lo studente deve chiedersi quali assunzioni vengono introdotte, quali evidenze possono confermarle e quali limiti vanno comunicati a un reviewer umano. Ogni applicazione professionale dovrebbe produrre almeno tre artefatti: una specifica del task, un diff o output controllabile e una prova di verifica.
+
+### Criteri di valutazione
+
+- Correttezza rispetto al requisito, non solo plausibilita' del codice.
+- Aderenza alle convenzioni del progetto e ai vincoli architetturali.
+- Minimizzazione del rischio tramite test, review e tracciabilita'.
+- Chiarezza nella dichiarazione di cio' che non e' stato verificato.
+
+## 6. Workflow grafici vs agenti autonomi
+
+Workflow e agenti rispondono a problemi diversi. Un workflow deterministico e' preferibile quando il processo e' stabile e auditabile; un agente e' utile quando input e decisioni richiedono interpretazione. Strumenti come n8n e UiPath orchestrano integrazioni, mentre LangChain e LangGraph supportano composizione e controllo di flussi agentici.
+
+LangGraph e' particolarmente rilevante perche' rappresenta lo stato e i passaggi come grafo controllabile. Questo riduce opacita' rispetto a loop autonomi non strutturati e facilita retry, fallback e human-in-the-loop.
+
+### Implicazioni per la pratica
+
+Dal punto di vista operativo, lo studente deve chiedersi quali assunzioni vengono introdotte, quali evidenze possono confermarle e quali limiti vanno comunicati a un reviewer umano. Ogni applicazione professionale dovrebbe produrre almeno tre artefatti: una specifica del task, un diff o output controllabile e una prova di verifica.
+
+### Criteri di valutazione
+
+- Correttezza rispetto al requisito, non solo plausibilita' del codice.
+- Aderenza alle convenzioni del progetto e ai vincoli architetturali.
+- Minimizzazione del rischio tramite test, review e tracciabilita'.
+- Chiarezza nella dichiarazione di cio' che non e' stato verificato.
+
+## 7. Sistemi human-in-the-loop
+
+Il tema "Sistemi human-in-the-loop" va interpretato all'interno del capitolo "Agenti per Automazione e Workflow" come componente di un sistema agentico piu' ampio. In un corso universitario non e' sufficiente conoscere la definizione nominale: occorre comprenderne funzione, vincoli, relazioni con gli altri componenti e criteri di valutazione.
+
+La domanda didattica fondamentale e': quale evidenza permette di dire che questo componente migliora il processo di sviluppo? La risposta deve includere qualita' del codice, sicurezza, tracciabilita', costo, esperienza dello sviluppatore e possibilita' di verifica indipendente.
+
+### Implicazioni per la pratica
+
+Dal punto di vista operativo, lo studente deve chiedersi quali assunzioni vengono introdotte, quali evidenze possono confermarle e quali limiti vanno comunicati a un reviewer umano. Ogni applicazione professionale dovrebbe produrre almeno tre artefatti: una specifica del task, un diff o output controllabile e una prova di verifica.
+
+### Criteri di valutazione
+
+- Correttezza rispetto al requisito, non solo plausibilita' del codice.
+- Aderenza alle convenzioni del progetto e ai vincoli architetturali.
+- Minimizzazione del rischio tramite test, review e tracciabilita'.
+- Chiarezza nella dichiarazione di cio' che non e' stato verificato.
+
+## 8. Retry, fallback e resilienza
+
+Il tema "Retry, fallback e resilienza" va interpretato all'interno del capitolo "Agenti per Automazione e Workflow" come componente di un sistema agentico piu' ampio. In un corso universitario non e' sufficiente conoscere la definizione nominale: occorre comprenderne funzione, vincoli, relazioni con gli altri componenti e criteri di valutazione.
+
+La domanda didattica fondamentale e': quale evidenza permette di dire che questo componente migliora il processo di sviluppo? La risposta deve includere qualita' del codice, sicurezza, tracciabilita', costo, esperienza dello sviluppatore e possibilita' di verifica indipendente.
+
+### Implicazioni per la pratica
+
+Dal punto di vista operativo, lo studente deve chiedersi quali assunzioni vengono introdotte, quali evidenze possono confermarle e quali limiti vanno comunicati a un reviewer umano. Ogni applicazione professionale dovrebbe produrre almeno tre artefatti: una specifica del task, un diff o output controllabile e una prova di verifica.
+
+### Criteri di valutazione
+
+- Correttezza rispetto al requisito, non solo plausibilita' del codice.
+- Aderenza alle convenzioni del progetto e ai vincoli architetturali.
+- Minimizzazione del rischio tramite test, review e tracciabilita'.
+- Chiarezza nella dichiarazione di cio' che non e' stato verificato.
+
+## 9. Agenti schedulati
+
+Il tema "Agenti schedulati" va interpretato all'interno del capitolo "Agenti per Automazione e Workflow" come componente di un sistema agentico piu' ampio. In un corso universitario non e' sufficiente conoscere la definizione nominale: occorre comprenderne funzione, vincoli, relazioni con gli altri componenti e criteri di valutazione.
+
+La domanda didattica fondamentale e': quale evidenza permette di dire che questo componente migliora il processo di sviluppo? La risposta deve includere qualita' del codice, sicurezza, tracciabilita', costo, esperienza dello sviluppatore e possibilita' di verifica indipendente.
+
+### Implicazioni per la pratica
+
+Dal punto di vista operativo, lo studente deve chiedersi quali assunzioni vengono introdotte, quali evidenze possono confermarle e quali limiti vanno comunicati a un reviewer umano. Ogni applicazione professionale dovrebbe produrre almeno tre artefatti: una specifica del task, un diff o output controllabile e una prova di verifica.
+
+### Criteri di valutazione
+
+- Correttezza rispetto al requisito, non solo plausibilita' del codice.
+- Aderenza alle convenzioni del progetto e ai vincoli architetturali.
+- Minimizzazione del rischio tramite test, review e tracciabilita'.
+- Chiarezza nella dichiarazione di cio' che non e' stato verificato.
+
+## 10. Multi-tool orchestration
+
+I sistemi multi-agent distribuiscono lavoro tra ruoli. Il beneficio e' specializzazione; il costo e' coordinamento. Un orchestratore deve assegnare task, mantenere stato, risolvere conflitti e imporre criteri di stop.
+
+La memoria condivisa deve essere sintetica e verificabile: obiettivi, decisioni, file modificati, blocchi e test. Senza struttura, piu' agenti generano rumore conversazionale invece di qualita'.
+
+### Implicazioni per la pratica
+
+Dal punto di vista operativo, lo studente deve chiedersi quali assunzioni vengono introdotte, quali evidenze possono confermarle e quali limiti vanno comunicati a un reviewer umano. Ogni applicazione professionale dovrebbe produrre almeno tre artefatti: una specifica del task, un diff o output controllabile e una prova di verifica.
+
+### Criteri di valutazione
+
+- Correttezza rispetto al requisito, non solo plausibilita' del codice.
+- Aderenza alle convenzioni del progetto e ai vincoli architetturali.
+- Minimizzazione del rischio tramite test, review e tracciabilita'.
+- Chiarezza nella dichiarazione di cio' che non e' stato verificato.
+
+## Caso di studio
+
+Un workflow di triage issue usa n8n per trigger e notifiche, un agente per classificare il contenuto, GitHub per label e un umano per approvare assegnazioni critiche. Il sistema e' ibrido: deterministico dove possibile, agentico dove serve interpretazione.
+
+### Analisi del caso
+
+Il caso mostra che l'adozione di agenti non e' un problema meramente tecnico. Essa modifica responsabilita', tempi, interfacce di lavoro e criteri di qualita'. In una valutazione universitaria, la soluzione proposta deve essere giudicata non soltanto per funzionamento immediato, ma per manutenibilita', sicurezza, spiegabilita' e trasferibilita' ad altri contesti.
+
+## Errori comuni
+
+- Confondere output fluido con output corretto.
+- Delegare task ambigui senza criteri di accettazione.
+- Usare tool potenti senza least privilege e logging.
+- Non distinguere prototipo, codice di produzione e codice regolato.
+- Misurare la produttivita' solo in righe di codice o velocita' apparente.
+
+## Esercizi
+
+1. Disegnare un workflow con almeno un gate umano.
+2. Definire politiche di retry per tool instabili.
+3. Confrontare LangGraph e workflow visuale per un processo di release.
+
+## Domande di autovalutazione
+
+1. Quale parte del capitolo riguarda il modello linguistico e quale riguarda il sistema che lo circonda?
+2. Quali decisioni devono rimanere sotto responsabilita' umana?
+3. Quali metriche useresti per misurare se l'approccio proposto migliora davvero il processo software?
+4. Quali rischi sarebbero accettabili in un progetto didattico ma non in produzione?
+
+## Riferimenti essenziali
+
+- [OpenAI Codex](https://openai.com/codex/)
+- [OpenAI, Introducing the Codex app](https://openai.com/index/introducing-the-codex-app/)
+- [Anthropic, Claude Code overview](https://docs.anthropic.com/en/docs/claude-code/overview)
+- [GitHub Docs, About GitHub Copilot coding agent](https://docs.github.com/en/copilot/concepts/coding-agent/coding-agent)
+- [VS Code Docs, Using agents in Visual Studio Code](https://code.visualstudio.com/docs/copilot/agents/overview)
+- [Model Context Protocol, Architecture overview](https://modelcontextprotocol.io/docs/learn/architecture)
+- [Model Context Protocol, Specification architecture](https://modelcontextprotocol.io/specification/2025-06-18/architecture)

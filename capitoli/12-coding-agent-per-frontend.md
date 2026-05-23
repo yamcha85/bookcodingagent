@@ -1,338 +1,252 @@
-# Modulo 12 -- Coding Agent per Frontend
+# Capitolo 12 -- Coding Agent per Frontend
 
-## Come usare questo capitolo con NotebookLM
+**Corso:** Coding Agent e Agentic Software Engineering (edizione 2026)
+**Livello:** universitario / professionalizzante
+**Ultimo aggiornamento:** 23 maggio 2026
 
-Questo file e' progettato per essere caricato singolarmente in NotebookLM. Contiene contesto, spiegazioni, esempi, checklist e domande guida. Dopo il caricamento puoi chiedere a NotebookLM di:
+## Abstract
 
-- spiegarti il capitolo come se fossi uno sviluppatore esperto ma nuovo al mondo AI;
-- creare una mappa concettuale dei concetti chiave;
-- generare quiz, flashcard e domande di colloquio;
-- trasformare le checklist in un piano operativo per il tuo team;
-- confrontare gli strumenti o le architetture citate;
-- proporre esercizi pratici basati sul tuo stack reale.
+Il capitolo tratta l'impiego dei coding agent nello sviluppo frontend: React, Flutter, generazione UI, design system, testing, refactoring, state management, performance, accessibilita' e prompt visuali. L'approccio combina ingegneria del software e qualita' dell'esperienza utente.
 
-## Sintesi esecutiva
+## Prerequisiti
 
-Questo capitolo approfondisce **Coding Agent per Frontend** con un taglio pratico. L'obiettivo non e' memorizzare definizioni, ma costruire un modello mentale utilizzabile: quando usare un coding agent, quali limiti aspettarsi, come preparare contesto e strumenti, come verificare il risultato e come portare queste pratiche in ambienti professionali.
+- Conoscenza di React o Flutter
+- Nozioni di HTML/CSS o UI toolkit
+- Esperienza base con test frontend
 
+## Risultati di apprendimento
 
-## Obiettivi del modulo
+- Guidare agenti nella generazione UI
+- Proteggere accessibilita' e design system
+- Richiedere test frontend significativi
+- Valutare performance e state management
 
-### Approfondimento operativo
+## Inquadramento teorico
 
-Questo argomento va letto come una competenza di progettazione del lavoro. Un coding agent produce valore quando riceve un obiettivo chiaro, contesto sufficiente, strumenti sicuri e criteri di verifica. Se manca uno di questi elementi, l'agente puo' sembrare produttivo ma generare debito tecnico.
+Questo capitolo affronta **Coding Agent per Frontend** con un'impostazione sistematica. L'agentic software engineering non deve essere confuso con l'uso occasionale di una chat generativa: e' una disciplina di progettazione del lavoro software in cui modelli linguistici, strumenti, contesto, policy e verifiche formano un sistema. La competenza richiesta allo sviluppatore non diminuisce; cambia collocazione. Meno tempo viene speso su operazioni ripetitive, piu' tempo deve essere investito in specificazione, controllo, architettura e responsabilita'.
 
-### Esempio pratico
+Un principio accompagnera' l'intero corso: l'affidabilita' di un agente non e' una proprieta' puramente interna al modello. E' una proprieta' emergente dell'intero ambiente: qualita' del repository, chiarezza delle istruzioni, potenza e limiti dei tool, disponibilita' di test, auditabilita' e competenza del supervisore umano.
 
-Trasforma sempre richieste vaghe in task operativi. Invece di "sistema questa parte", formula: cosa deve cambiare, cosa non deve cambiare, quali file o layer sono coinvolti, quali test devono passare e quale output finale vuoi ricevere.
-
-### Errori comuni
-
-Delegare troppo presto, non leggere il diff, non eseguire test, ignorare i limiti del contesto, dare accesso a tool troppo potenti e confondere una risposta fluida con una risposta verificata.
-
-
-- Capire i concetti essenziali di Coding Agent per Frontend.
-- Applicarli in un workflow di sviluppo reale.
-- Riconoscere rischi, limiti e verifiche necessarie.
-
-## React e agenti
-
-### Approfondimento operativo
-
-Nel frontend gli agenti sono forti nel generare componenti, separare stato e view, scrivere test e correggere layout. Ma senza direzione visiva producono UI medie e intercambiabili. Specifica sempre design system, stati, breakpoint, accessibilita', performance e criteri visuali.
-
-### Esempio pratico
-
-Per React: "rifattorizza CheckoutForm separando hook di stato, validazione e rendering; mantieni API pubblica; aggiungi test per errore, submit e loading; verifica navigazione tastiera". Per Flutter: specifica SDK, state management e vincoli mobile.
-
-### Verifica
-
-Screenshot, test accessibilita', test componenti e controllo manuale dei flussi critici restano indispensabili.
-
-
-Nel frontend l'agente accelera componenti, refactoring, test e accessibilita, ma tende a layout generici se non riceve una direzione visiva. Specifica design system, stati, breakpoint, contrasto, navigazione tastiera, performance e criteri visuali verificabili con screenshot o browser automation.
-
-**Checklist pratica:**
-
-- Qual e' l'obiettivo verificabile?
-- Quale contesto serve davvero all'agente?
-- Quali tool puo' usare e quali richiedono approvazione?
-- Quali test o controlli dimostrano che il risultato e' corretto?
-- Quali rischi residui devono essere dichiarati a un reviewer umano?
-
-## Flutter e agenti
-
-### Approfondimento operativo
-
-Nel frontend gli agenti sono forti nel generare componenti, separare stato e view, scrivere test e correggere layout. Ma senza direzione visiva producono UI medie e intercambiabili. Specifica sempre design system, stati, breakpoint, accessibilita', performance e criteri visuali.
-
-### Esempio pratico
-
-Per React: "rifattorizza CheckoutForm separando hook di stato, validazione e rendering; mantieni API pubblica; aggiungi test per errore, submit e loading; verifica navigazione tastiera". Per Flutter: specifica SDK, state management e vincoli mobile.
-
-### Verifica
-
-Screenshot, test accessibilita', test componenti e controllo manuale dei flussi critici restano indispensabili.
-
-
-Nel frontend l'agente accelera componenti, refactoring, test e accessibilita, ma tende a layout generici se non riceve una direzione visiva. Specifica design system, stati, breakpoint, contrasto, navigazione tastiera, performance e criteri visuali verificabili con screenshot o browser automation.
-
-**Checklist pratica:**
-
-- Qual e' l'obiettivo verificabile?
-- Quale contesto serve davvero all'agente?
-- Quali tool puo' usare e quali richiedono approvazione?
-- Quali test o controlli dimostrano che il risultato e' corretto?
-- Quali rischi residui devono essere dichiarati a un reviewer umano?
-
-## Generazione UI
-
-### Approfondimento operativo
-
-Nel frontend gli agenti sono forti nel generare componenti, separare stato e view, scrivere test e correggere layout. Ma senza direzione visiva producono UI medie e intercambiabili. Specifica sempre design system, stati, breakpoint, accessibilita', performance e criteri visuali.
-
-### Esempio pratico
-
-Per React: "rifattorizza CheckoutForm separando hook di stato, validazione e rendering; mantieni API pubblica; aggiungi test per errore, submit e loading; verifica navigazione tastiera". Per Flutter: specifica SDK, state management e vincoli mobile.
-
-### Verifica
-
-Screenshot, test accessibilita', test componenti e controllo manuale dei flussi critici restano indispensabili.
-
-
-Nel frontend l'agente accelera componenti, refactoring, test e accessibilita, ma tende a layout generici se non riceve una direzione visiva. Specifica design system, stati, breakpoint, contrasto, navigazione tastiera, performance e criteri visuali verificabili con screenshot o browser automation.
-
-**Checklist pratica:**
-
-- Qual e' l'obiettivo verificabile?
-- Quale contesto serve davvero all'agente?
-- Quali tool puo' usare e quali richiedono approvazione?
-- Quali test o controlli dimostrano che il risultato e' corretto?
-- Quali rischi residui devono essere dichiarati a un reviewer umano?
-
-## Design system
-
-### Approfondimento operativo
-
-Questo argomento va letto come una competenza di progettazione del lavoro. Un coding agent produce valore quando riceve un obiettivo chiaro, contesto sufficiente, strumenti sicuri e criteri di verifica. Se manca uno di questi elementi, l'agente puo' sembrare produttivo ma generare debito tecnico.
-
-### Esempio pratico
-
-Trasforma sempre richieste vaghe in task operativi. Invece di "sistema questa parte", formula: cosa deve cambiare, cosa non deve cambiare, quali file o layer sono coinvolti, quali test devono passare e quale output finale vuoi ricevere.
-
-### Errori comuni
-
-Delegare troppo presto, non leggere il diff, non eseguire test, ignorare i limiti del contesto, dare accesso a tool troppo potenti e confondere una risposta fluida con una risposta verificata.
-
-
-Questo tema va trattato in modo operativo: definisci obiettivo, contesto, strumenti ammessi, vincoli, criteri di accettazione e verifica. Per uno sviluppatore, la competenza non sta nel chiedere all'AI di 'fare meglio', ma nel trasformare lavoro ambiguo in passi verificabili. Chiedi sempre file coinvolti, motivazione tecnica, test e rischi residui.
-
-**Checklist pratica:**
-
-- Qual e' l'obiettivo verificabile?
-- Quale contesto serve davvero all'agente?
-- Quali tool puo' usare e quali richiedono approvazione?
-- Quali test o controlli dimostrano che il risultato e' corretto?
-- Quali rischi residui devono essere dichiarati a un reviewer umano?
-
-## Testing frontend
-
-### Approfondimento operativo
-
-La qualita' di un workflow agentico dipende dalla verifica. Un agente puo' produrre codice plausibile ma sbagliato; test, linter, typecheck, scanner e review sono i giudici. Per bug fix seri, il pattern migliore e': test failing, fix minimo, test passing, controllo regressioni.
-
-### Esempio pratico
-
-Per una modifica Spring Boot: test unitario del service, test MockMvc del controller, verifica error handling, build Maven e controllo diff. Per frontend: unit test componenti, test accessibilita', screenshot desktop/mobile e controllo performance se la modifica tocca rendering o bundle.
-
-### Segnale di maturita'
-
-Una buona consegna agentica non dice solo "ho finito". Dice: file modificati, motivo, test eseguiti, test non eseguiti, rischi residui e prossimi controlli consigliati.
-
-
-Un coding agent professionale deve verificare. Ogni modifica dovrebbe dichiarare test aggiunti, test eseguiti, test non eseguiti e rischi residui. Parti da test mirati e sali a build, lint, typecheck, integration test e smoke test quando il rischio lo richiede.
-
-**Checklist pratica:**
-
-- Qual e' l'obiettivo verificabile?
-- Quale contesto serve davvero all'agente?
-- Quali tool puo' usare e quali richiedono approvazione?
-- Quali test o controlli dimostrano che il risultato e' corretto?
-- Quali rischi residui devono essere dichiarati a un reviewer umano?
-
-## Refactoring componenti
-
-### Approfondimento operativo
-
-Questo argomento va letto come una competenza di progettazione del lavoro. Un coding agent produce valore quando riceve un obiettivo chiaro, contesto sufficiente, strumenti sicuri e criteri di verifica. Se manca uno di questi elementi, l'agente puo' sembrare produttivo ma generare debito tecnico.
-
-### Esempio pratico
-
-Trasforma sempre richieste vaghe in task operativi. Invece di "sistema questa parte", formula: cosa deve cambiare, cosa non deve cambiare, quali file o layer sono coinvolti, quali test devono passare e quale output finale vuoi ricevere.
-
-### Errori comuni
-
-Delegare troppo presto, non leggere il diff, non eseguire test, ignorare i limiti del contesto, dare accesso a tool troppo potenti e confondere una risposta fluida con una risposta verificata.
-
-
-Questo tema va trattato in modo operativo: definisci obiettivo, contesto, strumenti ammessi, vincoli, criteri di accettazione e verifica. Per uno sviluppatore, la competenza non sta nel chiedere all'AI di 'fare meglio', ma nel trasformare lavoro ambiguo in passi verificabili. Chiedi sempre file coinvolti, motivazione tecnica, test e rischi residui.
-
-**Checklist pratica:**
-
-- Qual e' l'obiettivo verificabile?
-- Quale contesto serve davvero all'agente?
-- Quali tool puo' usare e quali richiedono approvazione?
-- Quali test o controlli dimostrano che il risultato e' corretto?
-- Quali rischi residui devono essere dichiarati a un reviewer umano?
-
-## State management
-
-### Approfondimento operativo
-
-Questo argomento va letto come una competenza di progettazione del lavoro. Un coding agent produce valore quando riceve un obiettivo chiaro, contesto sufficiente, strumenti sicuri e criteri di verifica. Se manca uno di questi elementi, l'agente puo' sembrare produttivo ma generare debito tecnico.
-
-### Esempio pratico
-
-Trasforma sempre richieste vaghe in task operativi. Invece di "sistema questa parte", formula: cosa deve cambiare, cosa non deve cambiare, quali file o layer sono coinvolti, quali test devono passare e quale output finale vuoi ricevere.
-
-### Errori comuni
-
-Delegare troppo presto, non leggere il diff, non eseguire test, ignorare i limiti del contesto, dare accesso a tool troppo potenti e confondere una risposta fluida con una risposta verificata.
-
-
-Questo tema va trattato in modo operativo: definisci obiettivo, contesto, strumenti ammessi, vincoli, criteri di accettazione e verifica. Per uno sviluppatore, la competenza non sta nel chiedere all'AI di 'fare meglio', ma nel trasformare lavoro ambiguo in passi verificabili. Chiedi sempre file coinvolti, motivazione tecnica, test e rischi residui.
-
-**Checklist pratica:**
-
-- Qual e' l'obiettivo verificabile?
-- Quale contesto serve davvero all'agente?
-- Quali tool puo' usare e quali richiedono approvazione?
-- Quali test o controlli dimostrano che il risultato e' corretto?
-- Quali rischi residui devono essere dichiarati a un reviewer umano?
-
-## Performance optimization
-
-### Approfondimento operativo
-
-Questo argomento va letto come una competenza di progettazione del lavoro. Un coding agent produce valore quando riceve un obiettivo chiaro, contesto sufficiente, strumenti sicuri e criteri di verifica. Se manca uno di questi elementi, l'agente puo' sembrare produttivo ma generare debito tecnico.
-
-### Esempio pratico
-
-Trasforma sempre richieste vaghe in task operativi. Invece di "sistema questa parte", formula: cosa deve cambiare, cosa non deve cambiare, quali file o layer sono coinvolti, quali test devono passare e quale output finale vuoi ricevere.
-
-### Errori comuni
-
-Delegare troppo presto, non leggere il diff, non eseguire test, ignorare i limiti del contesto, dare accesso a tool troppo potenti e confondere una risposta fluida con una risposta verificata.
-
-
-Questo tema va trattato in modo operativo: definisci obiettivo, contesto, strumenti ammessi, vincoli, criteri di accettazione e verifica. Per uno sviluppatore, la competenza non sta nel chiedere all'AI di 'fare meglio', ma nel trasformare lavoro ambiguo in passi verificabili. Chiedi sempre file coinvolti, motivazione tecnica, test e rischi residui.
-
-**Checklist pratica:**
-
-- Qual e' l'obiettivo verificabile?
-- Quale contesto serve davvero all'agente?
-- Quali tool puo' usare e quali richiedono approvazione?
-- Quali test o controlli dimostrano che il risultato e' corretto?
-- Quali rischi residui devono essere dichiarati a un reviewer umano?
-
-## Accessibilita
-
-### Approfondimento operativo
-
-Nel frontend gli agenti sono forti nel generare componenti, separare stato e view, scrivere test e correggere layout. Ma senza direzione visiva producono UI medie e intercambiabili. Specifica sempre design system, stati, breakpoint, accessibilita', performance e criteri visuali.
-
-### Esempio pratico
-
-Per React: "rifattorizza CheckoutForm separando hook di stato, validazione e rendering; mantieni API pubblica; aggiungi test per errore, submit e loading; verifica navigazione tastiera". Per Flutter: specifica SDK, state management e vincoli mobile.
-
-### Verifica
-
-Screenshot, test accessibilita', test componenti e controllo manuale dei flussi critici restano indispensabili.
-
-
-Nel frontend l'agente accelera componenti, refactoring, test e accessibilita, ma tende a layout generici se non riceve una direzione visiva. Specifica design system, stati, breakpoint, contrasto, navigazione tastiera, performance e criteri visuali verificabili con screenshot o browser automation.
-
-**Checklist pratica:**
-
-- Qual e' l'obiettivo verificabile?
-- Quale contesto serve davvero all'agente?
-- Quali tool puo' usare e quali richiedono approvazione?
-- Quali test o controlli dimostrano che il risultato e' corretto?
-- Quali rischi residui devono essere dichiarati a un reviewer umano?
-
-## Prompt visuali
-
-### Approfondimento operativo
-
-Questo argomento va letto come una competenza di progettazione del lavoro. Un coding agent produce valore quando riceve un obiettivo chiaro, contesto sufficiente, strumenti sicuri e criteri di verifica. Se manca uno di questi elementi, l'agente puo' sembrare produttivo ma generare debito tecnico.
-
-### Esempio pratico
-
-Trasforma sempre richieste vaghe in task operativi. Invece di "sistema questa parte", formula: cosa deve cambiare, cosa non deve cambiare, quali file o layer sono coinvolti, quali test devono passare e quale output finale vuoi ricevere.
-
-### Errori comuni
-
-Delegare troppo presto, non leggere il diff, non eseguire test, ignorare i limiti del contesto, dare accesso a tool troppo potenti e confondere una risposta fluida con una risposta verificata.
-
-
-Questo tema va trattato in modo operativo: definisci obiettivo, contesto, strumenti ammessi, vincoli, criteri di accettazione e verifica. Per uno sviluppatore, la competenza non sta nel chiedere all'AI di 'fare meglio', ma nel trasformare lavoro ambiguo in passi verificabili. Chiedi sempre file coinvolti, motivazione tecnica, test e rischi residui.
-
-**Checklist pratica:**
-
-- Qual e' l'obiettivo verificabile?
-- Quale contesto serve davvero all'agente?
-- Quali tool puo' usare e quali richiedono approvazione?
-- Quali test o controlli dimostrano che il risultato e' corretto?
-- Quali rischi residui devono essere dichiarati a un reviewer umano?
-
-## Esercizio del modulo
-
-### Approfondimento operativo
-
-Questo argomento va letto come una competenza di progettazione del lavoro. Un coding agent produce valore quando riceve un obiettivo chiaro, contesto sufficiente, strumenti sicuri e criteri di verifica. Se manca uno di questi elementi, l'agente puo' sembrare produttivo ma generare debito tecnico.
-
-### Esempio pratico
-
-Trasforma sempre richieste vaghe in task operativi. Invece di "sistema questa parte", formula: cosa deve cambiare, cosa non deve cambiare, quali file o layer sono coinvolti, quali test devono passare e quale output finale vuoi ricevere.
-
-### Errori comuni
-
-Delegare troppo presto, non leggere il diff, non eseguire test, ignorare i limiti del contesto, dare accesso a tool troppo potenti e confondere una risposta fluida con una risposta verificata.
-
-
-Scegli un repository reale o demo. Formula un task piccolo ma completo usando questo template:
+## Modello concettuale
 
 ```text
-Obiettivo: ...
-Contesto: ...
-Vincoli: ...
-Tool ammessi: ...
-Verifica obbligatoria: ...
-Output atteso: file modificati, test eseguiti, rischi residui.
+obiettivo umano
+  -> specifica operativa
+  -> selezione del contesto
+  -> piano dell'agente
+  -> uso controllato dei tool
+  -> osservazione dei risultati
+  -> revisione e verifica
+  -> decisione umana responsabile
 ```
 
+Il modello evidenzia che l'agente non e' un sostituto integrale del processo di sviluppo. E' un acceleratore cognitivo e operativo che deve essere inserito in un sistema di controllo.
 
-## Domande guida per NotebookLM
+## 1. React e agenti
 
-- Spiegami Modulo 12 -- Coding Agent per Frontend con esempi da sviluppatore backend enterprise.
-- Quali concetti devo padroneggiare prima di passare al capitolo successivo?
-- Crea 10 flashcard con domanda e risposta.
-- Genera 5 domande da colloquio su questo capitolo, con risposta ideale.
-- Trasforma le checklist in un piano di studio di 7 giorni.
-- Quali rischi pratici dovrei ricordare in un contesto aziendale?
+Nel frontend, il coding agent deve essere guidato da requisiti funzionali e percettivi. Componenti, stato, accessibilita', performance e design system sono dimensioni interdipendenti. Generare UI senza specificare stati, breakpoint e criteri WCAG produce spesso interfacce mediocri.
 
-## Mini-lab di consolidamento
+React e Flutter richiedono discipline diverse ma principi comuni: separare logica e presentazione, testare interazioni, rispettare design system, misurare performance e verificare accessibilita'. Prompt visuali e screenshot sono strumenti di verifica, non decorazioni.
 
-Scegli un repository piccolo o un progetto demo. Scrivi un task agentico usando questo formato:
+### Implicazioni per la pratica
 
-```text
-Obiettivo: ...
-Contesto disponibile: ...
-Vincoli tecnici: ...
-Tool ammessi: ...
-Criteri di accettazione: ...
-Verifica obbligatoria: ...
-Rischi da dichiarare: ...
-```
+Dal punto di vista operativo, lo studente deve chiedersi quali assunzioni vengono introdotte, quali evidenze possono confermarle e quali limiti vanno comunicati a un reviewer umano. Ogni applicazione professionale dovrebbe produrre almeno tre artefatti: una specifica del task, un diff o output controllabile e una prova di verifica.
 
-Poi chiedi a NotebookLM di valutare se il task e' abbastanza chiaro per un coding agent.
+### Criteri di valutazione
+
+- Correttezza rispetto al requisito, non solo plausibilita' del codice.
+- Aderenza alle convenzioni del progetto e ai vincoli architetturali.
+- Minimizzazione del rischio tramite test, review e tracciabilita'.
+- Chiarezza nella dichiarazione di cio' che non e' stato verificato.
+
+## 2. Flutter e agenti
+
+Nel frontend, il coding agent deve essere guidato da requisiti funzionali e percettivi. Componenti, stato, accessibilita', performance e design system sono dimensioni interdipendenti. Generare UI senza specificare stati, breakpoint e criteri WCAG produce spesso interfacce mediocri.
+
+React e Flutter richiedono discipline diverse ma principi comuni: separare logica e presentazione, testare interazioni, rispettare design system, misurare performance e verificare accessibilita'. Prompt visuali e screenshot sono strumenti di verifica, non decorazioni.
+
+### Implicazioni per la pratica
+
+Dal punto di vista operativo, lo studente deve chiedersi quali assunzioni vengono introdotte, quali evidenze possono confermarle e quali limiti vanno comunicati a un reviewer umano. Ogni applicazione professionale dovrebbe produrre almeno tre artefatti: una specifica del task, un diff o output controllabile e una prova di verifica.
+
+### Criteri di valutazione
+
+- Correttezza rispetto al requisito, non solo plausibilita' del codice.
+- Aderenza alle convenzioni del progetto e ai vincoli architetturali.
+- Minimizzazione del rischio tramite test, review e tracciabilita'.
+- Chiarezza nella dichiarazione di cio' che non e' stato verificato.
+
+## 3. Generazione UI
+
+Nel frontend, il coding agent deve essere guidato da requisiti funzionali e percettivi. Componenti, stato, accessibilita', performance e design system sono dimensioni interdipendenti. Generare UI senza specificare stati, breakpoint e criteri WCAG produce spesso interfacce mediocri.
+
+React e Flutter richiedono discipline diverse ma principi comuni: separare logica e presentazione, testare interazioni, rispettare design system, misurare performance e verificare accessibilita'. Prompt visuali e screenshot sono strumenti di verifica, non decorazioni.
+
+### Implicazioni per la pratica
+
+Dal punto di vista operativo, lo studente deve chiedersi quali assunzioni vengono introdotte, quali evidenze possono confermarle e quali limiti vanno comunicati a un reviewer umano. Ogni applicazione professionale dovrebbe produrre almeno tre artefatti: una specifica del task, un diff o output controllabile e una prova di verifica.
+
+### Criteri di valutazione
+
+- Correttezza rispetto al requisito, non solo plausibilita' del codice.
+- Aderenza alle convenzioni del progetto e ai vincoli architetturali.
+- Minimizzazione del rischio tramite test, review e tracciabilita'.
+- Chiarezza nella dichiarazione di cio' che non e' stato verificato.
+
+## 4. Design system
+
+Il tema "Design system" va interpretato all'interno del capitolo "Coding Agent per Frontend" come componente di un sistema agentico piu' ampio. In un corso universitario non e' sufficiente conoscere la definizione nominale: occorre comprenderne funzione, vincoli, relazioni con gli altri componenti e criteri di valutazione.
+
+La domanda didattica fondamentale e': quale evidenza permette di dire che questo componente migliora il processo di sviluppo? La risposta deve includere qualita' del codice, sicurezza, tracciabilita', costo, esperienza dello sviluppatore e possibilita' di verifica indipendente.
+
+### Implicazioni per la pratica
+
+Dal punto di vista operativo, lo studente deve chiedersi quali assunzioni vengono introdotte, quali evidenze possono confermarle e quali limiti vanno comunicati a un reviewer umano. Ogni applicazione professionale dovrebbe produrre almeno tre artefatti: una specifica del task, un diff o output controllabile e una prova di verifica.
+
+### Criteri di valutazione
+
+- Correttezza rispetto al requisito, non solo plausibilita' del codice.
+- Aderenza alle convenzioni del progetto e ai vincoli architetturali.
+- Minimizzazione del rischio tramite test, review e tracciabilita'.
+- Chiarezza nella dichiarazione di cio' che non e' stato verificato.
+
+## 5. Testing frontend
+
+I test sono il principale meccanismo di trasformazione dell'output dell'agente in evidenza. Un agente puo' generare codice plausibile; i test stabiliscono se il comportamento richiesto e' preservato o raggiunto. La distinzione tra test unitari, integrazione, contract, end-to-end e smoke test rimane essenziale.
+
+Nel lavoro con agenti, un buon report di verifica indica test aggiunti, test eseguiti, test non eseguiti e ragioni. L'assenza di questa informazione riduce la consegna a una proposta non certificata.
+
+### Implicazioni per la pratica
+
+Dal punto di vista operativo, lo studente deve chiedersi quali assunzioni vengono introdotte, quali evidenze possono confermarle e quali limiti vanno comunicati a un reviewer umano. Ogni applicazione professionale dovrebbe produrre almeno tre artefatti: una specifica del task, un diff o output controllabile e una prova di verifica.
+
+### Criteri di valutazione
+
+- Correttezza rispetto al requisito, non solo plausibilita' del codice.
+- Aderenza alle convenzioni del progetto e ai vincoli architetturali.
+- Minimizzazione del rischio tramite test, review e tracciabilita'.
+- Chiarezza nella dichiarazione di cio' che non e' stato verificato.
+
+## 6. Refactoring componenti
+
+Il refactoring agentico deve rispettare la definizione classica: miglioramento della struttura interna senza modifica del comportamento osservabile. L'agente e' utile per operazioni ripetitive, ma deve essere vincolato da test, diff piccoli e criteri espliciti.
+
+Un errore frequente e' chiedere un miglioramento architetturale vago. La formulazione corretta specifica oggetto, invarianti, scope, test e strategia di rollback. La qualita' del refactoring dipende piu' dalla specifica che dalla creativita' dell'agente.
+
+### Implicazioni per la pratica
+
+Dal punto di vista operativo, lo studente deve chiedersi quali assunzioni vengono introdotte, quali evidenze possono confermarle e quali limiti vanno comunicati a un reviewer umano. Ogni applicazione professionale dovrebbe produrre almeno tre artefatti: una specifica del task, un diff o output controllabile e una prova di verifica.
+
+### Criteri di valutazione
+
+- Correttezza rispetto al requisito, non solo plausibilita' del codice.
+- Aderenza alle convenzioni del progetto e ai vincoli architetturali.
+- Minimizzazione del rischio tramite test, review e tracciabilita'.
+- Chiarezza nella dichiarazione di cio' che non e' stato verificato.
+
+## 7. State management
+
+Nel frontend, il coding agent deve essere guidato da requisiti funzionali e percettivi. Componenti, stato, accessibilita', performance e design system sono dimensioni interdipendenti. Generare UI senza specificare stati, breakpoint e criteri WCAG produce spesso interfacce mediocri.
+
+React e Flutter richiedono discipline diverse ma principi comuni: separare logica e presentazione, testare interazioni, rispettare design system, misurare performance e verificare accessibilita'. Prompt visuali e screenshot sono strumenti di verifica, non decorazioni.
+
+### Implicazioni per la pratica
+
+Dal punto di vista operativo, lo studente deve chiedersi quali assunzioni vengono introdotte, quali evidenze possono confermarle e quali limiti vanno comunicati a un reviewer umano. Ogni applicazione professionale dovrebbe produrre almeno tre artefatti: una specifica del task, un diff o output controllabile e una prova di verifica.
+
+### Criteri di valutazione
+
+- Correttezza rispetto al requisito, non solo plausibilita' del codice.
+- Aderenza alle convenzioni del progetto e ai vincoli architetturali.
+- Minimizzazione del rischio tramite test, review e tracciabilita'.
+- Chiarezza nella dichiarazione di cio' che non e' stato verificato.
+
+## 8. Performance optimization
+
+Nel frontend, il coding agent deve essere guidato da requisiti funzionali e percettivi. Componenti, stato, accessibilita', performance e design system sono dimensioni interdipendenti. Generare UI senza specificare stati, breakpoint e criteri WCAG produce spesso interfacce mediocri.
+
+React e Flutter richiedono discipline diverse ma principi comuni: separare logica e presentazione, testare interazioni, rispettare design system, misurare performance e verificare accessibilita'. Prompt visuali e screenshot sono strumenti di verifica, non decorazioni.
+
+### Implicazioni per la pratica
+
+Dal punto di vista operativo, lo studente deve chiedersi quali assunzioni vengono introdotte, quali evidenze possono confermarle e quali limiti vanno comunicati a un reviewer umano. Ogni applicazione professionale dovrebbe produrre almeno tre artefatti: una specifica del task, un diff o output controllabile e una prova di verifica.
+
+### Criteri di valutazione
+
+- Correttezza rispetto al requisito, non solo plausibilita' del codice.
+- Aderenza alle convenzioni del progetto e ai vincoli architetturali.
+- Minimizzazione del rischio tramite test, review e tracciabilita'.
+- Chiarezza nella dichiarazione di cio' che non e' stato verificato.
+
+## 9. Accessibilita
+
+Nel frontend, il coding agent deve essere guidato da requisiti funzionali e percettivi. Componenti, stato, accessibilita', performance e design system sono dimensioni interdipendenti. Generare UI senza specificare stati, breakpoint e criteri WCAG produce spesso interfacce mediocri.
+
+React e Flutter richiedono discipline diverse ma principi comuni: separare logica e presentazione, testare interazioni, rispettare design system, misurare performance e verificare accessibilita'. Prompt visuali e screenshot sono strumenti di verifica, non decorazioni.
+
+### Implicazioni per la pratica
+
+Dal punto di vista operativo, lo studente deve chiedersi quali assunzioni vengono introdotte, quali evidenze possono confermarle e quali limiti vanno comunicati a un reviewer umano. Ogni applicazione professionale dovrebbe produrre almeno tre artefatti: una specifica del task, un diff o output controllabile e una prova di verifica.
+
+### Criteri di valutazione
+
+- Correttezza rispetto al requisito, non solo plausibilita' del codice.
+- Aderenza alle convenzioni del progetto e ai vincoli architetturali.
+- Minimizzazione del rischio tramite test, review e tracciabilita'.
+- Chiarezza nella dichiarazione di cio' che non e' stato verificato.
+
+## 10. Prompt visuali
+
+Il tema "Prompt visuali" va interpretato all'interno del capitolo "Coding Agent per Frontend" come componente di un sistema agentico piu' ampio. In un corso universitario non e' sufficiente conoscere la definizione nominale: occorre comprenderne funzione, vincoli, relazioni con gli altri componenti e criteri di valutazione.
+
+La domanda didattica fondamentale e': quale evidenza permette di dire che questo componente migliora il processo di sviluppo? La risposta deve includere qualita' del codice, sicurezza, tracciabilita', costo, esperienza dello sviluppatore e possibilita' di verifica indipendente.
+
+### Implicazioni per la pratica
+
+Dal punto di vista operativo, lo studente deve chiedersi quali assunzioni vengono introdotte, quali evidenze possono confermarle e quali limiti vanno comunicati a un reviewer umano. Ogni applicazione professionale dovrebbe produrre almeno tre artefatti: una specifica del task, un diff o output controllabile e una prova di verifica.
+
+### Criteri di valutazione
+
+- Correttezza rispetto al requisito, non solo plausibilita' del codice.
+- Aderenza alle convenzioni del progetto e ai vincoli architetturali.
+- Minimizzazione del rischio tramite test, review e tracciabilita'.
+- Chiarezza nella dichiarazione di cio' che non e' stato verificato.
+
+## Caso di studio
+
+Un agente genera una pagina dashboard esteticamente corretta ma poco accessibile. Il task viene riformulato con requisiti WCAG, stati di focus, breakpoint, test componenti e screenshot. La qualita' migliora quando il design diventa specifica verificabile.
+
+### Analisi del caso
+
+Il caso mostra che l'adozione di agenti non e' un problema meramente tecnico. Essa modifica responsabilita', tempi, interfacce di lavoro e criteri di qualita'. In una valutazione universitaria, la soluzione proposta deve essere giudicata non soltanto per funzionamento immediato, ma per manutenibilita', sicurezza, spiegabilita' e trasferibilita' ad altri contesti.
+
+## Errori comuni
+
+- Confondere output fluido con output corretto.
+- Delegare task ambigui senza criteri di accettazione.
+- Usare tool potenti senza least privilege e logging.
+- Non distinguere prototipo, codice di produzione e codice regolato.
+- Misurare la produttivita' solo in righe di codice o velocita' apparente.
+
+## Esercizi
+
+1. Scrivere un prompt visuale per una UI non generica.
+2. Definire test accessibilita' per un form.
+3. Rifattorizzare mentalmente un componente grande in hook, view e test.
+
+## Domande di autovalutazione
+
+1. Quale parte del capitolo riguarda il modello linguistico e quale riguarda il sistema che lo circonda?
+2. Quali decisioni devono rimanere sotto responsabilita' umana?
+3. Quali metriche useresti per misurare se l'approccio proposto migliora davvero il processo software?
+4. Quali rischi sarebbero accettabili in un progetto didattico ma non in produzione?
+
+## Riferimenti essenziali
+
+- [OpenAI Codex](https://openai.com/codex/)
+- [OpenAI, Introducing the Codex app](https://openai.com/index/introducing-the-codex-app/)
+- [Anthropic, Claude Code overview](https://docs.anthropic.com/en/docs/claude-code/overview)
+- [GitHub Docs, About GitHub Copilot coding agent](https://docs.github.com/en/copilot/concepts/coding-agent/coding-agent)
+- [VS Code Docs, Using agents in Visual Studio Code](https://code.visualstudio.com/docs/copilot/agents/overview)
+- [Model Context Protocol, Architecture overview](https://modelcontextprotocol.io/docs/learn/architecture)
+- [Model Context Protocol, Specification architecture](https://modelcontextprotocol.io/specification/2025-06-18/architecture)

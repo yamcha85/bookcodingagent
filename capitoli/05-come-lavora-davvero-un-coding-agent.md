@@ -1,338 +1,252 @@
-# Modulo 5 -- Come Lavora Davvero un Coding Agent
+# Capitolo 5 -- Come Lavora Davvero un Coding Agent
 
-## Come usare questo capitolo con NotebookLM
+**Corso:** Coding Agent e Agentic Software Engineering (edizione 2026)
+**Livello:** universitario / professionalizzante
+**Ultimo aggiornamento:** 23 maggio 2026
 
-Questo file e' progettato per essere caricato singolarmente in NotebookLM. Contiene contesto, spiegazioni, esempi, checklist e domande guida. Dopo il caricamento puoi chiedere a NotebookLM di:
+## Abstract
 
-- spiegarti il capitolo come se fossi uno sviluppatore esperto ma nuovo al mondo AI;
-- creare una mappa concettuale dei concetti chiave;
-- generare quiz, flashcard e domande di colloquio;
-- trasformare le checklist in un piano operativo per il tuo team;
-- confrontare gli strumenti o le architetture citate;
-- proporre esercizi pratici basati sul tuo stack reale.
+Il capitolo descrive il comportamento operativo di un coding agent maturo: analisi del repository, comprensione dell'architettura, grafo delle dipendenze, refactoring, test, bug fixing e verifica. L'obiettivo e' sostituire l'immagine magica dell'agente con un modello ingegneristico.
 
-## Sintesi esecutiva
+## Prerequisiti
 
-Questo capitolo approfondisce **Come Lavora Davvero un Coding Agent** con un taglio pratico. L'obiettivo non e' memorizzare definizioni, ma costruire un modello mentale utilizzabile: quando usare un coding agent, quali limiti aspettarsi, come preparare contesto e strumenti, come verificare il risultato e come portare queste pratiche in ambienti professionali.
+- Esperienza con repository reali
+- Nozioni di testing e refactoring
+- Capacita' di leggere log e stack trace
 
+## Risultati di apprendimento
 
-## Obiettivi del modulo
+- Scomporre un task agentico in fasi osservabili
+- Valutare un piano generato da un agente
+- Guidare refactoring multi-file
+- Richiedere verifiche automatiche significative
 
-### Approfondimento operativo
+## Inquadramento teorico
 
-Questo argomento va letto come una competenza di progettazione del lavoro. Un coding agent produce valore quando riceve un obiettivo chiaro, contesto sufficiente, strumenti sicuri e criteri di verifica. Se manca uno di questi elementi, l'agente puo' sembrare produttivo ma generare debito tecnico.
+Questo capitolo affronta **Come Lavora Davvero un Coding Agent** con un'impostazione sistematica. L'agentic software engineering non deve essere confuso con l'uso occasionale di una chat generativa: e' una disciplina di progettazione del lavoro software in cui modelli linguistici, strumenti, contesto, policy e verifiche formano un sistema. La competenza richiesta allo sviluppatore non diminuisce; cambia collocazione. Meno tempo viene speso su operazioni ripetitive, piu' tempo deve essere investito in specificazione, controllo, architettura e responsabilita'.
 
-### Esempio pratico
+Un principio accompagnera' l'intero corso: l'affidabilita' di un agente non e' una proprieta' puramente interna al modello. E' una proprieta' emergente dell'intero ambiente: qualita' del repository, chiarezza delle istruzioni, potenza e limiti dei tool, disponibilita' di test, auditabilita' e competenza del supervisore umano.
 
-Trasforma sempre richieste vaghe in task operativi. Invece di "sistema questa parte", formula: cosa deve cambiare, cosa non deve cambiare, quali file o layer sono coinvolti, quali test devono passare e quale output finale vuoi ricevere.
-
-### Errori comuni
-
-Delegare troppo presto, non leggere il diff, non eseguire test, ignorare i limiti del contesto, dare accesso a tool troppo potenti e confondere una risposta fluida con una risposta verificata.
-
-
-- Capire i concetti essenziali di Come Lavora Davvero un Coding Agent.
-- Applicarli in un workflow di sviluppo reale.
-- Riconoscere rischi, limiti e verifiche necessarie.
-
-## Analisi del repository
-
-### Approfondimento operativo
-
-Questo argomento va letto come una competenza di progettazione del lavoro. Un coding agent produce valore quando riceve un obiettivo chiaro, contesto sufficiente, strumenti sicuri e criteri di verifica. Se manca uno di questi elementi, l'agente puo' sembrare produttivo ma generare debito tecnico.
-
-### Esempio pratico
-
-Trasforma sempre richieste vaghe in task operativi. Invece di "sistema questa parte", formula: cosa deve cambiare, cosa non deve cambiare, quali file o layer sono coinvolti, quali test devono passare e quale output finale vuoi ricevere.
-
-### Errori comuni
-
-Delegare troppo presto, non leggere il diff, non eseguire test, ignorare i limiti del contesto, dare accesso a tool troppo potenti e confondere una risposta fluida con una risposta verificata.
-
-
-Un agente competente parte da struttura, package manager, framework, entry point, test, CI e documentazione. Comandi come rg --files, rg TODO e git diff danno piu' valore di un prompt lungo. L'obiettivo e' costruire una mappa minima prima di toccare codice.
-
-**Checklist pratica:**
-
-- Qual e' l'obiettivo verificabile?
-- Quale contesto serve davvero all'agente?
-- Quali tool puo' usare e quali richiedono approvazione?
-- Quali test o controlli dimostrano che il risultato e' corretto?
-- Quali rischi residui devono essere dichiarati a un reviewer umano?
-
-## Comprensione dell'architettura
-
-### Approfondimento operativo
-
-Questo argomento va letto come una competenza di progettazione del lavoro. Un coding agent produce valore quando riceve un obiettivo chiaro, contesto sufficiente, strumenti sicuri e criteri di verifica. Se manca uno di questi elementi, l'agente puo' sembrare produttivo ma generare debito tecnico.
-
-### Esempio pratico
-
-Trasforma sempre richieste vaghe in task operativi. Invece di "sistema questa parte", formula: cosa deve cambiare, cosa non deve cambiare, quali file o layer sono coinvolti, quali test devono passare e quale output finale vuoi ricevere.
-
-### Errori comuni
-
-Delegare troppo presto, non leggere il diff, non eseguire test, ignorare i limiti del contesto, dare accesso a tool troppo potenti e confondere una risposta fluida con una risposta verificata.
-
-
-L'agente deve capire layer, confini e flussi: controller, service, repository, eventi, code, API esterne e database. Una pagina docs/architecture.md aggiornata riduce drasticamente allucinazioni e refactoring sbagliati.
-
-**Checklist pratica:**
-
-- Qual e' l'obiettivo verificabile?
-- Quale contesto serve davvero all'agente?
-- Quali tool puo' usare e quali richiedono approvazione?
-- Quali test o controlli dimostrano che il risultato e' corretto?
-- Quali rischi residui devono essere dichiarati a un reviewer umano?
-
-## Dependency graph
-
-### Approfondimento operativo
-
-Questo argomento va letto come una competenza di progettazione del lavoro. Un coding agent produce valore quando riceve un obiettivo chiaro, contesto sufficiente, strumenti sicuri e criteri di verifica. Se manca uno di questi elementi, l'agente puo' sembrare produttivo ma generare debito tecnico.
-
-### Esempio pratico
-
-Trasforma sempre richieste vaghe in task operativi. Invece di "sistema questa parte", formula: cosa deve cambiare, cosa non deve cambiare, quali file o layer sono coinvolti, quali test devono passare e quale output finale vuoi ricevere.
-
-### Errori comuni
-
-Delegare troppo presto, non leggere il diff, non eseguire test, ignorare i limiti del contesto, dare accesso a tool troppo potenti e confondere una risposta fluida con una risposta verificata.
-
-
-Il dependency graph mostra impatto e rischio: chi chiama cosa, quali test coprono il percorso, quali contratti pubblici non vanno rotti. Per refactoring Java enterprise, call hierarchy e usage search valgono piu' di una spiegazione generica.
-
-**Checklist pratica:**
-
-- Qual e' l'obiettivo verificabile?
-- Quale contesto serve davvero all'agente?
-- Quali tool puo' usare e quali richiedono approvazione?
-- Quali test o controlli dimostrano che il risultato e' corretto?
-- Quali rischi residui devono essere dichiarati a un reviewer umano?
-
-## Refactoring automatico
-
-### Approfondimento operativo
-
-Questo argomento va letto come una competenza di progettazione del lavoro. Un coding agent produce valore quando riceve un obiettivo chiaro, contesto sufficiente, strumenti sicuri e criteri di verifica. Se manca uno di questi elementi, l'agente puo' sembrare produttivo ma generare debito tecnico.
-
-### Esempio pratico
-
-Trasforma sempre richieste vaghe in task operativi. Invece di "sistema questa parte", formula: cosa deve cambiare, cosa non deve cambiare, quali file o layer sono coinvolti, quali test devono passare e quale output finale vuoi ricevere.
-
-### Errori comuni
-
-Delegare troppo presto, non leggere il diff, non eseguire test, ignorare i limiti del contesto, dare accesso a tool troppo potenti e confondere una risposta fluida con una risposta verificata.
-
-
-Il refactoring automatico funziona se e' incrementale e verificato: rinomina, estrazione classi, migrazione API deprecate, riduzione duplicazione, aggiornamento test. Non chiedere 'migliora l'architettura'; chiedi un refactoring con obiettivo misurabile e comportamento invariato.
-
-**Checklist pratica:**
-
-- Qual e' l'obiettivo verificabile?
-- Quale contesto serve davvero all'agente?
-- Quali tool puo' usare e quali richiedono approvazione?
-- Quali test o controlli dimostrano che il risultato e' corretto?
-- Quali rischi residui devono essere dichiarati a un reviewer umano?
-
-## Generazione di test
-
-### Approfondimento operativo
-
-La qualita' di un workflow agentico dipende dalla verifica. Un agente puo' produrre codice plausibile ma sbagliato; test, linter, typecheck, scanner e review sono i giudici. Per bug fix seri, il pattern migliore e': test failing, fix minimo, test passing, controllo regressioni.
-
-### Esempio pratico
-
-Per una modifica Spring Boot: test unitario del service, test MockMvc del controller, verifica error handling, build Maven e controllo diff. Per frontend: unit test componenti, test accessibilita', screenshot desktop/mobile e controllo performance se la modifica tocca rendering o bundle.
-
-### Segnale di maturita'
-
-Una buona consegna agentica non dice solo "ho finito". Dice: file modificati, motivo, test eseguiti, test non eseguiti, rischi residui e prossimi controlli consigliati.
-
-
-Un coding agent professionale deve verificare. Ogni modifica dovrebbe dichiarare test aggiunti, test eseguiti, test non eseguiti e rischi residui. Parti da test mirati e sali a build, lint, typecheck, integration test e smoke test quando il rischio lo richiede.
-
-**Checklist pratica:**
-
-- Qual e' l'obiettivo verificabile?
-- Quale contesto serve davvero all'agente?
-- Quali tool puo' usare e quali richiedono approvazione?
-- Quali test o controlli dimostrano che il risultato e' corretto?
-- Quali rischi residui devono essere dichiarati a un reviewer umano?
-
-## Bug fixing autonomo
-
-### Approfondimento operativo
-
-Questo argomento va letto come una competenza di progettazione del lavoro. Un coding agent produce valore quando riceve un obiettivo chiaro, contesto sufficiente, strumenti sicuri e criteri di verifica. Se manca uno di questi elementi, l'agente puo' sembrare produttivo ma generare debito tecnico.
-
-### Esempio pratico
-
-Trasforma sempre richieste vaghe in task operativi. Invece di "sistema questa parte", formula: cosa deve cambiare, cosa non deve cambiare, quali file o layer sono coinvolti, quali test devono passare e quale output finale vuoi ricevere.
-
-### Errori comuni
-
-Delegare troppo presto, non leggere il diff, non eseguire test, ignorare i limiti del contesto, dare accesso a tool troppo potenti e confondere una risposta fluida con una risposta verificata.
-
-
-Il bug fixing sano segue una disciplina: riproduci, scrivi test failing, individua causa, applica fix minimo, esegui test mirati, controlla regressioni. Se l'agente propone una patch senza riproduzione, il rischio di fix cosmetico e' alto.
-
-**Checklist pratica:**
-
-- Qual e' l'obiettivo verificabile?
-- Quale contesto serve davvero all'agente?
-- Quali tool puo' usare e quali richiedono approvazione?
-- Quali test o controlli dimostrano che il risultato e' corretto?
-- Quali rischi residui devono essere dichiarati a un reviewer umano?
-
-## Esecuzione di comandi shell
-
-### Approfondimento operativo
-
-Questo argomento va letto come una competenza di progettazione del lavoro. Un coding agent produce valore quando riceve un obiettivo chiaro, contesto sufficiente, strumenti sicuri e criteri di verifica. Se manca uno di questi elementi, l'agente puo' sembrare produttivo ma generare debito tecnico.
-
-### Esempio pratico
-
-Trasforma sempre richieste vaghe in task operativi. Invece di "sistema questa parte", formula: cosa deve cambiare, cosa non deve cambiare, quali file o layer sono coinvolti, quali test devono passare e quale output finale vuoi ricevere.
-
-### Errori comuni
-
-Delegare troppo presto, non leggere il diff, non eseguire test, ignorare i limiti del contesto, dare accesso a tool troppo potenti e confondere una risposta fluida con una risposta verificata.
-
-
-Questo tema va trattato in modo operativo: definisci obiettivo, contesto, strumenti ammessi, vincoli, criteri di accettazione e verifica. Per uno sviluppatore, la competenza non sta nel chiedere all'AI di 'fare meglio', ma nel trasformare lavoro ambiguo in passi verificabili. Chiedi sempre file coinvolti, motivazione tecnica, test e rischi residui.
-
-**Checklist pratica:**
-
-- Qual e' l'obiettivo verificabile?
-- Quale contesto serve davvero all'agente?
-- Quali tool puo' usare e quali richiedono approvazione?
-- Quali test o controlli dimostrano che il risultato e' corretto?
-- Quali rischi residui devono essere dichiarati a un reviewer umano?
-
-## Navigazione file e codice
-
-### Approfondimento operativo
-
-Questo argomento va letto come una competenza di progettazione del lavoro. Un coding agent produce valore quando riceve un obiettivo chiaro, contesto sufficiente, strumenti sicuri e criteri di verifica. Se manca uno di questi elementi, l'agente puo' sembrare produttivo ma generare debito tecnico.
-
-### Esempio pratico
-
-Trasforma sempre richieste vaghe in task operativi. Invece di "sistema questa parte", formula: cosa deve cambiare, cosa non deve cambiare, quali file o layer sono coinvolti, quali test devono passare e quale output finale vuoi ricevere.
-
-### Errori comuni
-
-Delegare troppo presto, non leggere il diff, non eseguire test, ignorare i limiti del contesto, dare accesso a tool troppo potenti e confondere una risposta fluida con una risposta verificata.
-
-
-Questo tema va trattato in modo operativo: definisci obiettivo, contesto, strumenti ammessi, vincoli, criteri di accettazione e verifica. Per uno sviluppatore, la competenza non sta nel chiedere all'AI di 'fare meglio', ma nel trasformare lavoro ambiguo in passi verificabili. Chiedi sempre file coinvolti, motivazione tecnica, test e rischi residui.
-
-**Checklist pratica:**
-
-- Qual e' l'obiettivo verificabile?
-- Quale contesto serve davvero all'agente?
-- Quali tool puo' usare e quali richiedono approvazione?
-- Quali test o controlli dimostrano che il risultato e' corretto?
-- Quali rischi residui devono essere dichiarati a un reviewer umano?
-
-## Modifica multi-file
-
-### Approfondimento operativo
-
-Questo argomento va letto come una competenza di progettazione del lavoro. Un coding agent produce valore quando riceve un obiettivo chiaro, contesto sufficiente, strumenti sicuri e criteri di verifica. Se manca uno di questi elementi, l'agente puo' sembrare produttivo ma generare debito tecnico.
-
-### Esempio pratico
-
-Trasforma sempre richieste vaghe in task operativi. Invece di "sistema questa parte", formula: cosa deve cambiare, cosa non deve cambiare, quali file o layer sono coinvolti, quali test devono passare e quale output finale vuoi ricevere.
-
-### Errori comuni
-
-Delegare troppo presto, non leggere il diff, non eseguire test, ignorare i limiti del contesto, dare accesso a tool troppo potenti e confondere una risposta fluida con una risposta verificata.
-
-
-Questo tema va trattato in modo operativo: definisci obiettivo, contesto, strumenti ammessi, vincoli, criteri di accettazione e verifica. Per uno sviluppatore, la competenza non sta nel chiedere all'AI di 'fare meglio', ma nel trasformare lavoro ambiguo in passi verificabili. Chiedi sempre file coinvolti, motivazione tecnica, test e rischi residui.
-
-**Checklist pratica:**
-
-- Qual e' l'obiettivo verificabile?
-- Quale contesto serve davvero all'agente?
-- Quali tool puo' usare e quali richiedono approvazione?
-- Quali test o controlli dimostrano che il risultato e' corretto?
-- Quali rischi residui devono essere dichiarati a un reviewer umano?
-
-## Verifica automatica del risultato
-
-### Approfondimento operativo
-
-Questo argomento va letto come una competenza di progettazione del lavoro. Un coding agent produce valore quando riceve un obiettivo chiaro, contesto sufficiente, strumenti sicuri e criteri di verifica. Se manca uno di questi elementi, l'agente puo' sembrare produttivo ma generare debito tecnico.
-
-### Esempio pratico
-
-Trasforma sempre richieste vaghe in task operativi. Invece di "sistema questa parte", formula: cosa deve cambiare, cosa non deve cambiare, quali file o layer sono coinvolti, quali test devono passare e quale output finale vuoi ricevere.
-
-### Errori comuni
-
-Delegare troppo presto, non leggere il diff, non eseguire test, ignorare i limiti del contesto, dare accesso a tool troppo potenti e confondere una risposta fluida con una risposta verificata.
-
-
-Questo tema va trattato in modo operativo: definisci obiettivo, contesto, strumenti ammessi, vincoli, criteri di accettazione e verifica. Per uno sviluppatore, la competenza non sta nel chiedere all'AI di 'fare meglio', ma nel trasformare lavoro ambiguo in passi verificabili. Chiedi sempre file coinvolti, motivazione tecnica, test e rischi residui.
-
-**Checklist pratica:**
-
-- Qual e' l'obiettivo verificabile?
-- Quale contesto serve davvero all'agente?
-- Quali tool puo' usare e quali richiedono approvazione?
-- Quali test o controlli dimostrano che il risultato e' corretto?
-- Quali rischi residui devono essere dichiarati a un reviewer umano?
-
-## Esercizio del modulo
-
-### Approfondimento operativo
-
-Questo argomento va letto come una competenza di progettazione del lavoro. Un coding agent produce valore quando riceve un obiettivo chiaro, contesto sufficiente, strumenti sicuri e criteri di verifica. Se manca uno di questi elementi, l'agente puo' sembrare produttivo ma generare debito tecnico.
-
-### Esempio pratico
-
-Trasforma sempre richieste vaghe in task operativi. Invece di "sistema questa parte", formula: cosa deve cambiare, cosa non deve cambiare, quali file o layer sono coinvolti, quali test devono passare e quale output finale vuoi ricevere.
-
-### Errori comuni
-
-Delegare troppo presto, non leggere il diff, non eseguire test, ignorare i limiti del contesto, dare accesso a tool troppo potenti e confondere una risposta fluida con una risposta verificata.
-
-
-Scegli un repository reale o demo. Formula un task piccolo ma completo usando questo template:
+## Modello concettuale
 
 ```text
-Obiettivo: ...
-Contesto: ...
-Vincoli: ...
-Tool ammessi: ...
-Verifica obbligatoria: ...
-Output atteso: file modificati, test eseguiti, rischi residui.
+obiettivo umano
+  -> specifica operativa
+  -> selezione del contesto
+  -> piano dell'agente
+  -> uso controllato dei tool
+  -> osservazione dei risultati
+  -> revisione e verifica
+  -> decisione umana responsabile
 ```
 
+Il modello evidenzia che l'agente non e' un sostituto integrale del processo di sviluppo. E' un acceleratore cognitivo e operativo che deve essere inserito in un sistema di controllo.
 
-## Domande guida per NotebookLM
+## 1. Analisi del repository
 
-- Spiegami Modulo 5 -- Come Lavora Davvero un Coding Agent con esempi da sviluppatore backend enterprise.
-- Quali concetti devo padroneggiare prima di passare al capitolo successivo?
-- Crea 10 flashcard con domanda e risposta.
-- Genera 5 domande da colloquio su questo capitolo, con risposta ideale.
-- Trasforma le checklist in un piano di studio di 7 giorni.
-- Quali rischi pratici dovrei ricordare in un contesto aziendale?
+L'analisi del repository precede ogni modifica responsabile. Un agente deve identificare linguaggi, package manager, struttura dei moduli, test, CI, convenzioni, documentazione e dipendenze. Senza questa fase, il rischio e' applicare pattern generici a un sistema specifico.
 
-## Mini-lab di consolidamento
+La comprensione architetturale non richiede che l'agente 'veda tutto' simultaneamente. Richiede una rappresentazione utile: layer, flussi, contratti pubblici, dipendenze critiche e test di copertura. Il dependency graph consente di stimare impatto prima del diff.
 
-Scegli un repository piccolo o un progetto demo. Scrivi un task agentico usando questo formato:
+### Implicazioni per la pratica
 
-```text
-Obiettivo: ...
-Contesto disponibile: ...
-Vincoli tecnici: ...
-Tool ammessi: ...
-Criteri di accettazione: ...
-Verifica obbligatoria: ...
-Rischi da dichiarare: ...
-```
+Dal punto di vista operativo, lo studente deve chiedersi quali assunzioni vengono introdotte, quali evidenze possono confermarle e quali limiti vanno comunicati a un reviewer umano. Ogni applicazione professionale dovrebbe produrre almeno tre artefatti: una specifica del task, un diff o output controllabile e una prova di verifica.
 
-Poi chiedi a NotebookLM di valutare se il task e' abbastanza chiaro per un coding agent.
+### Criteri di valutazione
+
+- Correttezza rispetto al requisito, non solo plausibilita' del codice.
+- Aderenza alle convenzioni del progetto e ai vincoli architetturali.
+- Minimizzazione del rischio tramite test, review e tracciabilita'.
+- Chiarezza nella dichiarazione di cio' che non e' stato verificato.
+
+## 2. Comprensione dell'architettura
+
+L'analisi del repository precede ogni modifica responsabile. Un agente deve identificare linguaggi, package manager, struttura dei moduli, test, CI, convenzioni, documentazione e dipendenze. Senza questa fase, il rischio e' applicare pattern generici a un sistema specifico.
+
+La comprensione architetturale non richiede che l'agente 'veda tutto' simultaneamente. Richiede una rappresentazione utile: layer, flussi, contratti pubblici, dipendenze critiche e test di copertura. Il dependency graph consente di stimare impatto prima del diff.
+
+### Implicazioni per la pratica
+
+Dal punto di vista operativo, lo studente deve chiedersi quali assunzioni vengono introdotte, quali evidenze possono confermarle e quali limiti vanno comunicati a un reviewer umano. Ogni applicazione professionale dovrebbe produrre almeno tre artefatti: una specifica del task, un diff o output controllabile e una prova di verifica.
+
+### Criteri di valutazione
+
+- Correttezza rispetto al requisito, non solo plausibilita' del codice.
+- Aderenza alle convenzioni del progetto e ai vincoli architetturali.
+- Minimizzazione del rischio tramite test, review e tracciabilita'.
+- Chiarezza nella dichiarazione di cio' che non e' stato verificato.
+
+## 3. Dependency graph
+
+L'analisi del repository precede ogni modifica responsabile. Un agente deve identificare linguaggi, package manager, struttura dei moduli, test, CI, convenzioni, documentazione e dipendenze. Senza questa fase, il rischio e' applicare pattern generici a un sistema specifico.
+
+La comprensione architetturale non richiede che l'agente 'veda tutto' simultaneamente. Richiede una rappresentazione utile: layer, flussi, contratti pubblici, dipendenze critiche e test di copertura. Il dependency graph consente di stimare impatto prima del diff.
+
+### Implicazioni per la pratica
+
+Dal punto di vista operativo, lo studente deve chiedersi quali assunzioni vengono introdotte, quali evidenze possono confermarle e quali limiti vanno comunicati a un reviewer umano. Ogni applicazione professionale dovrebbe produrre almeno tre artefatti: una specifica del task, un diff o output controllabile e una prova di verifica.
+
+### Criteri di valutazione
+
+- Correttezza rispetto al requisito, non solo plausibilita' del codice.
+- Aderenza alle convenzioni del progetto e ai vincoli architetturali.
+- Minimizzazione del rischio tramite test, review e tracciabilita'.
+- Chiarezza nella dichiarazione di cio' che non e' stato verificato.
+
+## 4. Refactoring automatico
+
+Il refactoring agentico deve rispettare la definizione classica: miglioramento della struttura interna senza modifica del comportamento osservabile. L'agente e' utile per operazioni ripetitive, ma deve essere vincolato da test, diff piccoli e criteri espliciti.
+
+Un errore frequente e' chiedere un miglioramento architetturale vago. La formulazione corretta specifica oggetto, invarianti, scope, test e strategia di rollback. La qualita' del refactoring dipende piu' dalla specifica che dalla creativita' dell'agente.
+
+### Implicazioni per la pratica
+
+Dal punto di vista operativo, lo studente deve chiedersi quali assunzioni vengono introdotte, quali evidenze possono confermarle e quali limiti vanno comunicati a un reviewer umano. Ogni applicazione professionale dovrebbe produrre almeno tre artefatti: una specifica del task, un diff o output controllabile e una prova di verifica.
+
+### Criteri di valutazione
+
+- Correttezza rispetto al requisito, non solo plausibilita' del codice.
+- Aderenza alle convenzioni del progetto e ai vincoli architetturali.
+- Minimizzazione del rischio tramite test, review e tracciabilita'.
+- Chiarezza nella dichiarazione di cio' che non e' stato verificato.
+
+## 5. Generazione di test
+
+I test sono il principale meccanismo di trasformazione dell'output dell'agente in evidenza. Un agente puo' generare codice plausibile; i test stabiliscono se il comportamento richiesto e' preservato o raggiunto. La distinzione tra test unitari, integrazione, contract, end-to-end e smoke test rimane essenziale.
+
+Nel lavoro con agenti, un buon report di verifica indica test aggiunti, test eseguiti, test non eseguiti e ragioni. L'assenza di questa informazione riduce la consegna a una proposta non certificata.
+
+### Implicazioni per la pratica
+
+Dal punto di vista operativo, lo studente deve chiedersi quali assunzioni vengono introdotte, quali evidenze possono confermarle e quali limiti vanno comunicati a un reviewer umano. Ogni applicazione professionale dovrebbe produrre almeno tre artefatti: una specifica del task, un diff o output controllabile e una prova di verifica.
+
+### Criteri di valutazione
+
+- Correttezza rispetto al requisito, non solo plausibilita' del codice.
+- Aderenza alle convenzioni del progetto e ai vincoli architetturali.
+- Minimizzazione del rischio tramite test, review e tracciabilita'.
+- Chiarezza nella dichiarazione di cio' che non e' stato verificato.
+
+## 6. Bug fixing autonomo
+
+Il bug fixing autonomo deve essere trattato come processo sperimentale. La sequenza raccomandata e': riproduzione, test failing, localizzazione causa, fix minimo, test passing e controllo regressioni. Saltare la riproduzione equivale a correggere una teoria non verificata.
+
+Gli agenti sono efficaci nel leggere stack trace e cercare pattern, ma possono confondere correlazione e causalita'. Per questo il test di regressione e' parte costitutiva del fix, non accessorio.
+
+### Implicazioni per la pratica
+
+Dal punto di vista operativo, lo studente deve chiedersi quali assunzioni vengono introdotte, quali evidenze possono confermarle e quali limiti vanno comunicati a un reviewer umano. Ogni applicazione professionale dovrebbe produrre almeno tre artefatti: una specifica del task, un diff o output controllabile e una prova di verifica.
+
+### Criteri di valutazione
+
+- Correttezza rispetto al requisito, non solo plausibilita' del codice.
+- Aderenza alle convenzioni del progetto e ai vincoli architetturali.
+- Minimizzazione del rischio tramite test, review e tracciabilita'.
+- Chiarezza nella dichiarazione di cio' che non e' stato verificato.
+
+## 7. Esecuzione di comandi shell
+
+Il tema "Esecuzione di comandi shell" va interpretato all'interno del capitolo "Come Lavora Davvero un Coding Agent" come componente di un sistema agentico piu' ampio. In un corso universitario non e' sufficiente conoscere la definizione nominale: occorre comprenderne funzione, vincoli, relazioni con gli altri componenti e criteri di valutazione.
+
+La domanda didattica fondamentale e': quale evidenza permette di dire che questo componente migliora il processo di sviluppo? La risposta deve includere qualita' del codice, sicurezza, tracciabilita', costo, esperienza dello sviluppatore e possibilita' di verifica indipendente.
+
+### Implicazioni per la pratica
+
+Dal punto di vista operativo, lo studente deve chiedersi quali assunzioni vengono introdotte, quali evidenze possono confermarle e quali limiti vanno comunicati a un reviewer umano. Ogni applicazione professionale dovrebbe produrre almeno tre artefatti: una specifica del task, un diff o output controllabile e una prova di verifica.
+
+### Criteri di valutazione
+
+- Correttezza rispetto al requisito, non solo plausibilita' del codice.
+- Aderenza alle convenzioni del progetto e ai vincoli architetturali.
+- Minimizzazione del rischio tramite test, review e tracciabilita'.
+- Chiarezza nella dichiarazione di cio' che non e' stato verificato.
+
+## 8. Navigazione file e codice
+
+Il tema "Navigazione file e codice" va interpretato all'interno del capitolo "Come Lavora Davvero un Coding Agent" come componente di un sistema agentico piu' ampio. In un corso universitario non e' sufficiente conoscere la definizione nominale: occorre comprenderne funzione, vincoli, relazioni con gli altri componenti e criteri di valutazione.
+
+La domanda didattica fondamentale e': quale evidenza permette di dire che questo componente migliora il processo di sviluppo? La risposta deve includere qualita' del codice, sicurezza, tracciabilita', costo, esperienza dello sviluppatore e possibilita' di verifica indipendente.
+
+### Implicazioni per la pratica
+
+Dal punto di vista operativo, lo studente deve chiedersi quali assunzioni vengono introdotte, quali evidenze possono confermarle e quali limiti vanno comunicati a un reviewer umano. Ogni applicazione professionale dovrebbe produrre almeno tre artefatti: una specifica del task, un diff o output controllabile e una prova di verifica.
+
+### Criteri di valutazione
+
+- Correttezza rispetto al requisito, non solo plausibilita' del codice.
+- Aderenza alle convenzioni del progetto e ai vincoli architetturali.
+- Minimizzazione del rischio tramite test, review e tracciabilita'.
+- Chiarezza nella dichiarazione di cio' che non e' stato verificato.
+
+## 9. Modifica multi-file
+
+Il tema "Modifica multi-file" va interpretato all'interno del capitolo "Come Lavora Davvero un Coding Agent" come componente di un sistema agentico piu' ampio. In un corso universitario non e' sufficiente conoscere la definizione nominale: occorre comprenderne funzione, vincoli, relazioni con gli altri componenti e criteri di valutazione.
+
+La domanda didattica fondamentale e': quale evidenza permette di dire che questo componente migliora il processo di sviluppo? La risposta deve includere qualita' del codice, sicurezza, tracciabilita', costo, esperienza dello sviluppatore e possibilita' di verifica indipendente.
+
+### Implicazioni per la pratica
+
+Dal punto di vista operativo, lo studente deve chiedersi quali assunzioni vengono introdotte, quali evidenze possono confermarle e quali limiti vanno comunicati a un reviewer umano. Ogni applicazione professionale dovrebbe produrre almeno tre artefatti: una specifica del task, un diff o output controllabile e una prova di verifica.
+
+### Criteri di valutazione
+
+- Correttezza rispetto al requisito, non solo plausibilita' del codice.
+- Aderenza alle convenzioni del progetto e ai vincoli architetturali.
+- Minimizzazione del rischio tramite test, review e tracciabilita'.
+- Chiarezza nella dichiarazione di cio' che non e' stato verificato.
+
+## 10. Verifica automatica del risultato
+
+Il tema "Verifica automatica del risultato" va interpretato all'interno del capitolo "Come Lavora Davvero un Coding Agent" come componente di un sistema agentico piu' ampio. In un corso universitario non e' sufficiente conoscere la definizione nominale: occorre comprenderne funzione, vincoli, relazioni con gli altri componenti e criteri di valutazione.
+
+La domanda didattica fondamentale e': quale evidenza permette di dire che questo componente migliora il processo di sviluppo? La risposta deve includere qualita' del codice, sicurezza, tracciabilita', costo, esperienza dello sviluppatore e possibilita' di verifica indipendente.
+
+### Implicazioni per la pratica
+
+Dal punto di vista operativo, lo studente deve chiedersi quali assunzioni vengono introdotte, quali evidenze possono confermarle e quali limiti vanno comunicati a un reviewer umano. Ogni applicazione professionale dovrebbe produrre almeno tre artefatti: una specifica del task, un diff o output controllabile e una prova di verifica.
+
+### Criteri di valutazione
+
+- Correttezza rispetto al requisito, non solo plausibilita' del codice.
+- Aderenza alle convenzioni del progetto e ai vincoli architetturali.
+- Minimizzazione del rischio tramite test, review e tracciabilita'.
+- Chiarezza nella dichiarazione di cio' che non e' stato verificato.
+
+## Caso di studio
+
+Un bug di serializzazione emerge solo in un test di integrazione. L'agente parte da rg, individua DTO e mapper, genera un test che fallisce, corregge il mapper e riesegue la suite mirata. L'elemento decisivo non e' la generazione del fix, ma la costruzione di evidenza sperimentale.
+
+### Analisi del caso
+
+Il caso mostra che l'adozione di agenti non e' un problema meramente tecnico. Essa modifica responsabilita', tempi, interfacce di lavoro e criteri di qualita'. In una valutazione universitaria, la soluzione proposta deve essere giudicata non soltanto per funzionamento immediato, ma per manutenibilita', sicurezza, spiegabilita' e trasferibilita' ad altri contesti.
+
+## Errori comuni
+
+- Confondere output fluido con output corretto.
+- Delegare task ambigui senza criteri di accettazione.
+- Usare tool potenti senza least privilege e logging.
+- Non distinguere prototipo, codice di produzione e codice regolato.
+- Misurare la produttivita' solo in righe di codice o velocita' apparente.
+
+## Esercizi
+
+1. Disegnare il flusso di lavoro ideale per bug fixing autonomo.
+2. Scrivere un task di refactoring multi-file con comportamento invariato.
+3. Definire una checklist di verifica per una modifica a tre layer.
+
+## Domande di autovalutazione
+
+1. Quale parte del capitolo riguarda il modello linguistico e quale riguarda il sistema che lo circonda?
+2. Quali decisioni devono rimanere sotto responsabilita' umana?
+3. Quali metriche useresti per misurare se l'approccio proposto migliora davvero il processo software?
+4. Quali rischi sarebbero accettabili in un progetto didattico ma non in produzione?
+
+## Riferimenti essenziali
+
+- [OpenAI Codex](https://openai.com/codex/)
+- [OpenAI, Introducing the Codex app](https://openai.com/index/introducing-the-codex-app/)
+- [Anthropic, Claude Code overview](https://docs.anthropic.com/en/docs/claude-code/overview)
+- [GitHub Docs, About GitHub Copilot coding agent](https://docs.github.com/en/copilot/concepts/coding-agent/coding-agent)
+- [VS Code Docs, Using agents in Visual Studio Code](https://code.visualstudio.com/docs/copilot/agents/overview)
+- [Model Context Protocol, Architecture overview](https://modelcontextprotocol.io/docs/learn/architecture)
+- [Model Context Protocol, Specification architecture](https://modelcontextprotocol.io/specification/2025-06-18/architecture)

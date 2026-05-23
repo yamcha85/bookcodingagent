@@ -1,238 +1,184 @@
-# Modulo 1 -- Introduzione ai Coding Agent
+# Capitolo 1 -- Introduzione ai Coding Agent
 
-## Come usare questo capitolo con NotebookLM
+**Corso:** Coding Agent e Agentic Software Engineering (edizione 2026)
+**Livello:** universitario / professionalizzante
+**Ultimo aggiornamento:** 23 maggio 2026
 
-Questo file e' progettato per essere caricato singolarmente in NotebookLM. Contiene contesto, spiegazioni, esempi, checklist e domande guida. Dopo il caricamento puoi chiedere a NotebookLM di:
+## Abstract
 
-- spiegarti il capitolo come se fossi uno sviluppatore esperto ma nuovo al mondo AI;
-- creare una mappa concettuale dei concetti chiave;
-- generare quiz, flashcard e domande di colloquio;
-- trasformare le checklist in un piano operativo per il tuo team;
-- confrontare gli strumenti o le architetture citate;
-- proporre esercizi pratici basati sul tuo stack reale.
+Il capitolo introduce la nozione di coding agent come sistema software capace di combinare modelli linguistici, strumenti, contesto e cicli di verifica. La trattazione distingue LLM, assistenti e agenti, ricostruisce l'evoluzione dagli autocomplete agli agenti autonomi e chiarisce opportunita', limiti e criteri d'uso.
 
-## Sintesi esecutiva
+## Prerequisiti
 
-Questo capitolo approfondisce **Introduzione ai Coding Agent** con un taglio pratico. L'obiettivo non e' memorizzare definizioni, ma costruire un modello mentale utilizzabile: quando usare un coding agent, quali limiti aspettarsi, come preparare contesto e strumenti, come verificare il risultato e come portare queste pratiche in ambienti professionali.
+- Conoscenza di base di programmazione
+- Familiarita' con Git e ambiente di sviluppo
+- Nozioni elementari di ciclo di vita del software
 
+## Risultati di apprendimento
 
-## Obiettivi del modulo
+- Definire con precisione un coding agent
+- Distinguere modello, assistente e agente
+- Valutare quando un agente e' adatto a un task
+- Riconoscere limiti epistemici, tecnici e organizzativi
 
-### Approfondimento operativo
+## Inquadramento teorico
 
-Questo argomento va letto come una competenza di progettazione del lavoro. Un coding agent produce valore quando riceve un obiettivo chiaro, contesto sufficiente, strumenti sicuri e criteri di verifica. Se manca uno di questi elementi, l'agente puo' sembrare produttivo ma generare debito tecnico.
+Questo capitolo affronta **Introduzione ai Coding Agent** con un'impostazione sistematica. L'agentic software engineering non deve essere confuso con l'uso occasionale di una chat generativa: e' una disciplina di progettazione del lavoro software in cui modelli linguistici, strumenti, contesto, policy e verifiche formano un sistema. La competenza richiesta allo sviluppatore non diminuisce; cambia collocazione. Meno tempo viene speso su operazioni ripetitive, piu' tempo deve essere investito in specificazione, controllo, architettura e responsabilita'.
 
-### Esempio pratico
+Un principio accompagnera' l'intero corso: l'affidabilita' di un agente non e' una proprieta' puramente interna al modello. E' una proprieta' emergente dell'intero ambiente: qualita' del repository, chiarezza delle istruzioni, potenza e limiti dei tool, disponibilita' di test, auditabilita' e competenza del supervisore umano.
 
-Trasforma sempre richieste vaghe in task operativi. Invece di "sistema questa parte", formula: cosa deve cambiare, cosa non deve cambiare, quali file o layer sono coinvolti, quali test devono passare e quale output finale vuoi ricevere.
-
-### Errori comuni
-
-Delegare troppo presto, non leggere il diff, non eseguire test, ignorare i limiti del contesto, dare accesso a tool troppo potenti e confondere una risposta fluida con una risposta verificata.
-
-
-- Capire i concetti essenziali di Introduzione ai Coding Agent.
-- Applicarli in un workflow di sviluppo reale.
-- Riconoscere rischi, limiti e verifiche necessarie.
-
-## Cos'e un coding agent
-
-### Approfondimento operativo
-
-Questo argomento va letto come una competenza di progettazione del lavoro. Un coding agent produce valore quando riceve un obiettivo chiaro, contesto sufficiente, strumenti sicuri e criteri di verifica. Se manca uno di questi elementi, l'agente puo' sembrare produttivo ma generare debito tecnico.
-
-### Esempio pratico
-
-Trasforma sempre richieste vaghe in task operativi. Invece di "sistema questa parte", formula: cosa deve cambiare, cosa non deve cambiare, quali file o layer sono coinvolti, quali test devono passare e quale output finale vuoi ricevere.
-
-### Errori comuni
-
-Delegare troppo presto, non leggere il diff, non eseguire test, ignorare i limiti del contesto, dare accesso a tool troppo potenti e confondere una risposta fluida con una risposta verificata.
-
-
-Un coding agent e' un sistema AI specializzato nello sviluppo software che puo' osservare un ambiente, pianificare azioni, usare strumenti e verificare l'esito. Non si limita a generare testo: legge repository, modifica file, esegue test, interpreta errori, aggiorna il piano e consegna un diff. La sua unita' di lavoro non e' la riga di codice, ma il ciclo obiettivo -> contesto -> azione -> verifica.
-
-**Checklist pratica:**
-
-- Qual e' l'obiettivo verificabile?
-- Quale contesto serve davvero all'agente?
-- Quali tool puo' usare e quali richiedono approvazione?
-- Quali test o controlli dimostrano che il risultato e' corretto?
-- Quali rischi residui devono essere dichiarati a un reviewer umano?
-
-## Differenza tra LLM, AI assistant e AI agent
-
-### Approfondimento operativo
-
-Questo argomento va letto come una competenza di progettazione del lavoro. Un coding agent produce valore quando riceve un obiettivo chiaro, contesto sufficiente, strumenti sicuri e criteri di verifica. Se manca uno di questi elementi, l'agente puo' sembrare produttivo ma generare debito tecnico.
-
-### Esempio pratico
-
-Trasforma sempre richieste vaghe in task operativi. Invece di "sistema questa parte", formula: cosa deve cambiare, cosa non deve cambiare, quali file o layer sono coinvolti, quali test devono passare e quale output finale vuoi ricevere.
-
-### Errori comuni
-
-Delegare troppo presto, non leggere il diff, non eseguire test, ignorare i limiti del contesto, dare accesso a tool troppo potenti e confondere una risposta fluida con una risposta verificata.
-
-
-Un LLM e' il motore che genera token; un AI assistant e' l'interfaccia conversazionale che usa quel motore; un AI agent aggiunge strumenti, stato operativo e loop di decisione. Nel coding, questa differenza e' enorme: ChatGPT puo' spiegarti un bug, mentre un coding agent puo' cercarlo nel repository, scrivere un test failing, applicare una patch ed eseguire la suite.
-
-**Checklist pratica:**
-
-- Qual e' l'obiettivo verificabile?
-- Quale contesto serve davvero all'agente?
-- Quali tool puo' usare e quali richiedono approvazione?
-- Quali test o controlli dimostrano che il risultato e' corretto?
-- Quali rischi residui devono essere dichiarati a un reviewer umano?
-
-## Evoluzione: autocomplete -> copiloti -> agenti autonomi
-
-### Approfondimento operativo
-
-Questo argomento va letto come una competenza di progettazione del lavoro. Un coding agent produce valore quando riceve un obiettivo chiaro, contesto sufficiente, strumenti sicuri e criteri di verifica. Se manca uno di questi elementi, l'agente puo' sembrare produttivo ma generare debito tecnico.
-
-### Esempio pratico
-
-Trasforma sempre richieste vaghe in task operativi. Invece di "sistema questa parte", formula: cosa deve cambiare, cosa non deve cambiare, quali file o layer sono coinvolti, quali test devono passare e quale output finale vuoi ricevere.
-
-### Errori comuni
-
-Delegare troppo presto, non leggere il diff, non eseguire test, ignorare i limiti del contesto, dare accesso a tool troppo potenti e confondere una risposta fluida con una risposta verificata.
-
-
-L'evoluzione e' passata da autocomplete locale a copiloti contestuali e poi ad agenti semi-autonomi. L'autocomplete completava una riga; il copilota capiva il file; l'agente capisce task, repository, terminale, test e Git. Questo sposta il developer da scrittore manuale di codice a progettista, reviewer e supervisore di sistemi agentici.
-
-**Checklist pratica:**
-
-- Qual e' l'obiettivo verificabile?
-- Quale contesto serve davvero all'agente?
-- Quali tool puo' usare e quali richiedono approvazione?
-- Quali test o controlli dimostrano che il risultato e' corretto?
-- Quali rischi residui devono essere dichiarati a un reviewer umano?
-
-## Perche i coding agent stanno cambiando lo sviluppo software
-
-### Approfondimento operativo
-
-Questo argomento va letto come una competenza di progettazione del lavoro. Un coding agent produce valore quando riceve un obiettivo chiaro, contesto sufficiente, strumenti sicuri e criteri di verifica. Se manca uno di questi elementi, l'agente puo' sembrare produttivo ma generare debito tecnico.
-
-### Esempio pratico
-
-Trasforma sempre richieste vaghe in task operativi. Invece di "sistema questa parte", formula: cosa deve cambiare, cosa non deve cambiare, quali file o layer sono coinvolti, quali test devono passare e quale output finale vuoi ricevere.
-
-### Errori comuni
-
-Delegare troppo presto, non leggere il diff, non eseguire test, ignorare i limiti del contesto, dare accesso a tool troppo potenti e confondere una risposta fluida con una risposta verificata.
-
-
-I coding agent cambiano lo sviluppo perche' comprimono il tempo tra intenzione e verifica. Possono esplorare codebase sconosciute, generare boilerplate, scrivere test, fare refactoring ripetitivi e aprire PR. Il loro impatto piu' profondo e' organizzativo: rendono possibile parallelizzare lavoro cognitivo, ma obbligano i team a migliorare specifiche, test e governance.
-
-**Checklist pratica:**
-
-- Qual e' l'obiettivo verificabile?
-- Quale contesto serve davvero all'agente?
-- Quali tool puo' usare e quali richiedono approvazione?
-- Quali test o controlli dimostrano che il risultato e' corretto?
-- Quali rischi residui devono essere dichiarati a un reviewer umano?
-
-## Limiti reali attuali degli agenti
-
-### Approfondimento operativo
-
-Questo argomento va letto come una competenza di progettazione del lavoro. Un coding agent produce valore quando riceve un obiettivo chiaro, contesto sufficiente, strumenti sicuri e criteri di verifica. Se manca uno di questi elementi, l'agente puo' sembrare produttivo ma generare debito tecnico.
-
-### Esempio pratico
-
-Trasforma sempre richieste vaghe in task operativi. Invece di "sistema questa parte", formula: cosa deve cambiare, cosa non deve cambiare, quali file o layer sono coinvolti, quali test devono passare e quale output finale vuoi ricevere.
-
-### Errori comuni
-
-Delegare troppo presto, non leggere il diff, non eseguire test, ignorare i limiti del contesto, dare accesso a tool troppo potenti e confondere una risposta fluida con una risposta verificata.
-
-
-I limiti reali sono allucinazioni, comprensione parziale, dipendenza dal contesto, fragilita' su build complesse, costi, latenza e rischi di sicurezza. Un agente puo' essere brillante su un file e pericoloso su un sistema regolato. La regola professionale e': fidati del processo verificato, non del tono sicuro della risposta.
-
-**Checklist pratica:**
-
-- Qual e' l'obiettivo verificabile?
-- Quale contesto serve davvero all'agente?
-- Quali tool puo' usare e quali richiedono approvazione?
-- Quali test o controlli dimostrano che il risultato e' corretto?
-- Quali rischi residui devono essere dichiarati a un reviewer umano?
-
-## Quando usarli e quando evitarli
-
-### Approfondimento operativo
-
-Questo argomento va letto come una competenza di progettazione del lavoro. Un coding agent produce valore quando riceve un obiettivo chiaro, contesto sufficiente, strumenti sicuri e criteri di verifica. Se manca uno di questi elementi, l'agente puo' sembrare produttivo ma generare debito tecnico.
-
-### Esempio pratico
-
-Trasforma sempre richieste vaghe in task operativi. Invece di "sistema questa parte", formula: cosa deve cambiare, cosa non deve cambiare, quali file o layer sono coinvolti, quali test devono passare e quale output finale vuoi ricevere.
-
-### Errori comuni
-
-Delegare troppo presto, non leggere il diff, non eseguire test, ignorare i limiti del contesto, dare accesso a tool troppo potenti e confondere una risposta fluida con una risposta verificata.
-
-
-Usali per esplorazione, test, refactoring incrementale, bug fixing riproducibile, documentazione, migrazioni meccaniche e prototipi. Evitali o limita fortemente autonomia per deploy, dati reali, segreti, comandi distruttivi, patch di sicurezza senza review e migrazioni database irreversibili.
-
-**Checklist pratica:**
-
-- Qual e' l'obiettivo verificabile?
-- Quale contesto serve davvero all'agente?
-- Quali tool puo' usare e quali richiedono approvazione?
-- Quali test o controlli dimostrano che il risultato e' corretto?
-- Quali rischi residui devono essere dichiarati a un reviewer umano?
-
-## Esercizio del modulo
-
-### Approfondimento operativo
-
-Questo argomento va letto come una competenza di progettazione del lavoro. Un coding agent produce valore quando riceve un obiettivo chiaro, contesto sufficiente, strumenti sicuri e criteri di verifica. Se manca uno di questi elementi, l'agente puo' sembrare produttivo ma generare debito tecnico.
-
-### Esempio pratico
-
-Trasforma sempre richieste vaghe in task operativi. Invece di "sistema questa parte", formula: cosa deve cambiare, cosa non deve cambiare, quali file o layer sono coinvolti, quali test devono passare e quale output finale vuoi ricevere.
-
-### Errori comuni
-
-Delegare troppo presto, non leggere il diff, non eseguire test, ignorare i limiti del contesto, dare accesso a tool troppo potenti e confondere una risposta fluida con una risposta verificata.
-
-
-Scegli un repository reale o demo. Formula un task piccolo ma completo usando questo template:
+## Modello concettuale
 
 ```text
-Obiettivo: ...
-Contesto: ...
-Vincoli: ...
-Tool ammessi: ...
-Verifica obbligatoria: ...
-Output atteso: file modificati, test eseguiti, rischi residui.
+obiettivo umano
+  -> specifica operativa
+  -> selezione del contesto
+  -> piano dell'agente
+  -> uso controllato dei tool
+  -> osservazione dei risultati
+  -> revisione e verifica
+  -> decisione umana responsabile
 ```
 
+Il modello evidenzia che l'agente non e' un sostituto integrale del processo di sviluppo. E' un acceleratore cognitivo e operativo che deve essere inserito in un sistema di controllo.
 
-## Domande guida per NotebookLM
+## 1. Cos'e un coding agent
 
-- Spiegami Modulo 1 -- Introduzione ai Coding Agent con esempi da sviluppatore backend enterprise.
-- Quali concetti devo padroneggiare prima di passare al capitolo successivo?
-- Crea 10 flashcard con domanda e risposta.
-- Genera 5 domande da colloquio su questo capitolo, con risposta ideale.
-- Trasforma le checklist in un piano di studio di 7 giorni.
-- Quali rischi pratici dovrei ricordare in un contesto aziendale?
+Un coding agent e' un sistema software che usa uno o piu' modelli linguistici per perseguire obiettivi di sviluppo attraverso strumenti esterni. La definizione e' intenzionalmente operativa: l'agente non e' identificato dal modello, ma dal ciclo di azione in cui il modello e' inserito. Un agente legge contesto, formula ipotesi, invoca tool, osserva risultati, aggiorna il piano e produce un esito verificabile.
 
-## Mini-lab di consolidamento
+Nel software engineering, questa architettura cambia l'unita' di delega. Non si delega piu' soltanto la produzione di una funzione, ma una porzione di processo: analisi di repository, modifica multi-file, test, sintesi del diff e preparazione della review. Per questo la valutazione di un agente non puo' limitarsi alla correttezza sintattica del codice generato; deve includere tracciabilita', verifiche, reversibilita' e capacita' di rispettare convenzioni.
 
-Scegli un repository piccolo o un progetto demo. Scrivi un task agentico usando questo formato:
+### Implicazioni per la pratica
 
-```text
-Obiettivo: ...
-Contesto disponibile: ...
-Vincoli tecnici: ...
-Tool ammessi: ...
-Criteri di accettazione: ...
-Verifica obbligatoria: ...
-Rischi da dichiarare: ...
-```
+Dal punto di vista operativo, lo studente deve chiedersi quali assunzioni vengono introdotte, quali evidenze possono confermarle e quali limiti vanno comunicati a un reviewer umano. Ogni applicazione professionale dovrebbe produrre almeno tre artefatti: una specifica del task, un diff o output controllabile e una prova di verifica.
 
-Poi chiedi a NotebookLM di valutare se il task e' abbastanza chiaro per un coding agent.
+### Criteri di valutazione
+
+- Correttezza rispetto al requisito, non solo plausibilita' del codice.
+- Aderenza alle convenzioni del progetto e ai vincoli architetturali.
+- Minimizzazione del rischio tramite test, review e tracciabilita'.
+- Chiarezza nella dichiarazione di cio' che non e' stato verificato.
+
+## 2. Differenza tra LLM, AI assistant e AI agent
+
+Un LLM e' il componente predittivo che produce token condizionati dal contesto. Un AI assistant e' una forma di interazione che usa un LLM per rispondere a richieste umane. Un AI agent aggiunge strumenti, stato operativo e politiche di azione. La distinzione e' analoga a quella tra motore, veicolo e pilota automatico limitato: il modello fornisce capacita' generativa, ma l'agente organizza tale capacita' dentro un processo.
+
+Questa distinzione evita un errore frequente: attribuire al modello proprieta' del sistema complessivo. Se un coding agent esegue test, non e' perche' il modello 'sa eseguire' codice, ma perche' il runtime gli ha messo a disposizione un tool controllato. La responsabilita' progettuale riguarda quindi anche l'ambiente, non solo la scelta del modello.
+
+### Implicazioni per la pratica
+
+Dal punto di vista operativo, lo studente deve chiedersi quali assunzioni vengono introdotte, quali evidenze possono confermarle e quali limiti vanno comunicati a un reviewer umano. Ogni applicazione professionale dovrebbe produrre almeno tre artefatti: una specifica del task, un diff o output controllabile e una prova di verifica.
+
+### Criteri di valutazione
+
+- Correttezza rispetto al requisito, non solo plausibilita' del codice.
+- Aderenza alle convenzioni del progetto e ai vincoli architetturali.
+- Minimizzazione del rischio tramite test, review e tracciabilita'.
+- Chiarezza nella dichiarazione di cio' che non e' stato verificato.
+
+## 3. Evoluzione: autocomplete -> copiloti -> agenti autonomi
+
+Il tema "Evoluzione: autocomplete -> copiloti -> agenti autonomi" va interpretato all'interno del capitolo "Introduzione ai Coding Agent" come componente di un sistema agentico piu' ampio. In un corso universitario non e' sufficiente conoscere la definizione nominale: occorre comprenderne funzione, vincoli, relazioni con gli altri componenti e criteri di valutazione.
+
+La domanda didattica fondamentale e': quale evidenza permette di dire che questo componente migliora il processo di sviluppo? La risposta deve includere qualita' del codice, sicurezza, tracciabilita', costo, esperienza dello sviluppatore e possibilita' di verifica indipendente.
+
+### Implicazioni per la pratica
+
+Dal punto di vista operativo, lo studente deve chiedersi quali assunzioni vengono introdotte, quali evidenze possono confermarle e quali limiti vanno comunicati a un reviewer umano. Ogni applicazione professionale dovrebbe produrre almeno tre artefatti: una specifica del task, un diff o output controllabile e una prova di verifica.
+
+### Criteri di valutazione
+
+- Correttezza rispetto al requisito, non solo plausibilita' del codice.
+- Aderenza alle convenzioni del progetto e ai vincoli architetturali.
+- Minimizzazione del rischio tramite test, review e tracciabilita'.
+- Chiarezza nella dichiarazione di cio' che non e' stato verificato.
+
+## 4. Perche i coding agent stanno cambiando lo sviluppo software
+
+Il tema "Perche i coding agent stanno cambiando lo sviluppo software" va interpretato all'interno del capitolo "Introduzione ai Coding Agent" come componente di un sistema agentico piu' ampio. In un corso universitario non e' sufficiente conoscere la definizione nominale: occorre comprenderne funzione, vincoli, relazioni con gli altri componenti e criteri di valutazione.
+
+La domanda didattica fondamentale e': quale evidenza permette di dire che questo componente migliora il processo di sviluppo? La risposta deve includere qualita' del codice, sicurezza, tracciabilita', costo, esperienza dello sviluppatore e possibilita' di verifica indipendente.
+
+### Implicazioni per la pratica
+
+Dal punto di vista operativo, lo studente deve chiedersi quali assunzioni vengono introdotte, quali evidenze possono confermarle e quali limiti vanno comunicati a un reviewer umano. Ogni applicazione professionale dovrebbe produrre almeno tre artefatti: una specifica del task, un diff o output controllabile e una prova di verifica.
+
+### Criteri di valutazione
+
+- Correttezza rispetto al requisito, non solo plausibilita' del codice.
+- Aderenza alle convenzioni del progetto e ai vincoli architetturali.
+- Minimizzazione del rischio tramite test, review e tracciabilita'.
+- Chiarezza nella dichiarazione di cio' che non e' stato verificato.
+
+## 5. Limiti reali attuali degli agenti
+
+Il tema "Limiti reali attuali degli agenti" va interpretato all'interno del capitolo "Introduzione ai Coding Agent" come componente di un sistema agentico piu' ampio. In un corso universitario non e' sufficiente conoscere la definizione nominale: occorre comprenderne funzione, vincoli, relazioni con gli altri componenti e criteri di valutazione.
+
+La domanda didattica fondamentale e': quale evidenza permette di dire che questo componente migliora il processo di sviluppo? La risposta deve includere qualita' del codice, sicurezza, tracciabilita', costo, esperienza dello sviluppatore e possibilita' di verifica indipendente.
+
+### Implicazioni per la pratica
+
+Dal punto di vista operativo, lo studente deve chiedersi quali assunzioni vengono introdotte, quali evidenze possono confermarle e quali limiti vanno comunicati a un reviewer umano. Ogni applicazione professionale dovrebbe produrre almeno tre artefatti: una specifica del task, un diff o output controllabile e una prova di verifica.
+
+### Criteri di valutazione
+
+- Correttezza rispetto al requisito, non solo plausibilita' del codice.
+- Aderenza alle convenzioni del progetto e ai vincoli architetturali.
+- Minimizzazione del rischio tramite test, review e tracciabilita'.
+- Chiarezza nella dichiarazione di cio' che non e' stato verificato.
+
+## 6. Quando usarli e quando evitarli
+
+Il tema "Quando usarli e quando evitarli" va interpretato all'interno del capitolo "Introduzione ai Coding Agent" come componente di un sistema agentico piu' ampio. In un corso universitario non e' sufficiente conoscere la definizione nominale: occorre comprenderne funzione, vincoli, relazioni con gli altri componenti e criteri di valutazione.
+
+La domanda didattica fondamentale e': quale evidenza permette di dire che questo componente migliora il processo di sviluppo? La risposta deve includere qualita' del codice, sicurezza, tracciabilita', costo, esperienza dello sviluppatore e possibilita' di verifica indipendente.
+
+### Implicazioni per la pratica
+
+Dal punto di vista operativo, lo studente deve chiedersi quali assunzioni vengono introdotte, quali evidenze possono confermarle e quali limiti vanno comunicati a un reviewer umano. Ogni applicazione professionale dovrebbe produrre almeno tre artefatti: una specifica del task, un diff o output controllabile e una prova di verifica.
+
+### Criteri di valutazione
+
+- Correttezza rispetto al requisito, non solo plausibilita' del codice.
+- Aderenza alle convenzioni del progetto e ai vincoli architetturali.
+- Minimizzazione del rischio tramite test, review e tracciabilita'.
+- Chiarezza nella dichiarazione di cio' che non e' stato verificato.
+
+## Caso di studio
+
+Un team riceve una issue: 'aggiungere validazione all'anagrafica cliente'. Un assistente tradizionale suggerisce snippet; un coding agent analizza controller, DTO, test e convenzioni del repository, propone un piano, modifica file, esegue test e prepara una sintesi. La differenza non e' nella qualita' della frase generata, ma nella capacita' di chiudere un ciclo operativo verificabile.
+
+### Analisi del caso
+
+Il caso mostra che l'adozione di agenti non e' un problema meramente tecnico. Essa modifica responsabilita', tempi, interfacce di lavoro e criteri di qualita'. In una valutazione universitaria, la soluzione proposta deve essere giudicata non soltanto per funzionamento immediato, ma per manutenibilita', sicurezza, spiegabilita' e trasferibilita' ad altri contesti.
+
+## Errori comuni
+
+- Confondere output fluido con output corretto.
+- Delegare task ambigui senza criteri di accettazione.
+- Usare tool potenti senza least privilege e logging.
+- Non distinguere prototipo, codice di produzione e codice regolato.
+- Misurare la produttivita' solo in righe di codice o velocita' apparente.
+
+## Esercizi
+
+1. Formulare tre task: uno adatto a un agente, uno adatto a chat assistita, uno da evitare.
+2. Descrivere i confini di autonomia accettabili per un agente in un repository di produzione.
+3. Analizzare una PR generata da AI e distinguere affermazioni dimostrate da affermazioni presunte.
+
+## Domande di autovalutazione
+
+1. Quale parte del capitolo riguarda il modello linguistico e quale riguarda il sistema che lo circonda?
+2. Quali decisioni devono rimanere sotto responsabilita' umana?
+3. Quali metriche useresti per misurare se l'approccio proposto migliora davvero il processo software?
+4. Quali rischi sarebbero accettabili in un progetto didattico ma non in produzione?
+
+## Riferimenti essenziali
+
+- [OpenAI Codex](https://openai.com/codex/)
+- [OpenAI, Introducing the Codex app](https://openai.com/index/introducing-the-codex-app/)
+- [Anthropic, Claude Code overview](https://docs.anthropic.com/en/docs/claude-code/overview)
+- [GitHub Docs, About GitHub Copilot coding agent](https://docs.github.com/en/copilot/concepts/coding-agent/coding-agent)
+- [VS Code Docs, Using agents in Visual Studio Code](https://code.visualstudio.com/docs/copilot/agents/overview)
+- [Model Context Protocol, Architecture overview](https://modelcontextprotocol.io/docs/learn/architecture)
+- [Model Context Protocol, Specification architecture](https://modelcontextprotocol.io/specification/2025-06-18/architecture)

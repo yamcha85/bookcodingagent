@@ -1,232 +1,216 @@
-# Appendici
+# Capitolo 20 -- Appendici
 
-## Come usare questo capitolo con NotebookLM
+**Corso:** Coding Agent e Agentic Software Engineering (edizione 2026)
+**Livello:** universitario / professionalizzante
+**Ultimo aggiornamento:** 23 maggio 2026
 
-Questo file e' progettato per essere caricato singolarmente in NotebookLM. Contiene contesto, spiegazioni, esempi, checklist e domande guida. Dopo il caricamento puoi chiedere a NotebookLM di:
+## Abstract
 
-- spiegarti il capitolo come se fossi uno sviluppatore esperto ma nuovo al mondo AI;
-- creare una mappa concettuale dei concetti chiave;
-- generare quiz, flashcard e domande di colloquio;
-- trasformare le checklist in un piano operativo per il tuo team;
-- confrontare gli strumenti o le architetture citate;
-- proporre esercizi pratici basati sul tuo stack reale.
+Le appendici raccolgono strumenti di consultazione: glossario, architetture di riferimento, checklist, hardware, costi, template di prompt, configurazioni enterprise e roadmap professionale.
 
-## Sintesi esecutiva
+## Prerequisiti
 
-Questo capitolo approfondisce **Appendici** con un taglio pratico. L'obiettivo non e' memorizzare definizioni, ma costruire un modello mentale utilizzabile: quando usare un coding agent, quali limiti aspettarsi, come preparare contesto e strumenti, come verificare il risultato e come portare queste pratiche in ambienti professionali.
+- Lettura selettiva dei capitoli precedenti
 
+## Risultati di apprendimento
 
-## Glossario completo
+- Usare checklist operative
+- Consultare glossario e architetture
+- Adattare template a contesti reali
+- Pianificare una roadmap professionale
 
-### Approfondimento operativo
+## Inquadramento teorico
 
-Questo argomento va letto come una competenza di progettazione del lavoro. Un coding agent produce valore quando riceve un obiettivo chiaro, contesto sufficiente, strumenti sicuri e criteri di verifica. Se manca uno di questi elementi, l'agente puo' sembrare produttivo ma generare debito tecnico.
+Questo capitolo affronta **Appendici** con un'impostazione sistematica. L'agentic software engineering non deve essere confuso con l'uso occasionale di una chat generativa: e' una disciplina di progettazione del lavoro software in cui modelli linguistici, strumenti, contesto, policy e verifiche formano un sistema. La competenza richiesta allo sviluppatore non diminuisce; cambia collocazione. Meno tempo viene speso su operazioni ripetitive, piu' tempo deve essere investito in specificazione, controllo, architettura e responsabilita'.
 
-### Esempio pratico
+Un principio accompagnera' l'intero corso: l'affidabilita' di un agente non e' una proprieta' puramente interna al modello. E' una proprieta' emergente dell'intero ambiente: qualita' del repository, chiarezza delle istruzioni, potenza e limiti dei tool, disponibilita' di test, auditabilita' e competenza del supervisore umano.
 
-Trasforma sempre richieste vaghe in task operativi. Invece di "sistema questa parte", formula: cosa deve cambiare, cosa non deve cambiare, quali file o layer sono coinvolti, quali test devono passare e quale output finale vuoi ricevere.
-
-### Errori comuni
-
-Delegare troppo presto, non leggere il diff, non eseguire test, ignorare i limiti del contesto, dare accesso a tool troppo potenti e confondere una risposta fluida con una risposta verificata.
-
-
-- Agent: sistema AI che puo' usare strumenti e iterare verso un obiettivo.
-- AI assistant: interfaccia conversazionale basata su modello.
-- Context window: limite di token considerati dal modello in una sessione.
-- Embedding: rappresentazione vettoriale di testo o codice.
-- Function calling: invocazione strutturata di funzioni esterne.
-- MCP: protocollo per collegare agenti a tool, dati e sistemi.
-- RAG: recupero di informazioni da indice per arricchire il contesto.
-- Sandbox: ambiente isolato per eseguire codice o comandi.
-- Prompt injection: tentativo di manipolare il modello tramite input malevolo.
-- Tool poisoning: manipolazione di descrizioni o output di tool per guidare azioni sbagliate.
-
-## Architetture di riferimento
-
-### Approfondimento operativo
-
-Questo argomento va letto come una competenza di progettazione del lavoro. Un coding agent produce valore quando riceve un obiettivo chiaro, contesto sufficiente, strumenti sicuri e criteri di verifica. Se manca uno di questi elementi, l'agente puo' sembrare produttivo ma generare debito tecnico.
-
-### Esempio pratico
-
-Trasforma sempre richieste vaghe in task operativi. Invece di "sistema questa parte", formula: cosa deve cambiare, cosa non deve cambiare, quali file o layer sono coinvolti, quali test devono passare e quale output finale vuoi ricevere.
-
-### Errori comuni
-
-Delegare troppo presto, non leggere il diff, non eseguire test, ignorare i limiti del contesto, dare accesso a tool troppo potenti e confondere una risposta fluida con una risposta verificata.
-
+## Modello concettuale
 
 ```text
-Developer: IDE/CLI -> coding agent -> filesystem -> test runner -> Git -> modello cloud/locale
-Enterprise: IDE/CLI -> AI gateway -> policy engine -> model router -> MCP gateway -> audit log
-Multi-agent: Supervisor -> Planner -> Implementer -> Tester -> Security reviewer -> Documentation agent
+obiettivo umano
+  -> specifica operativa
+  -> selezione del contesto
+  -> piano dell'agente
+  -> uso controllato dei tool
+  -> osservazione dei risultati
+  -> revisione e verifica
+  -> decisione umana responsabile
 ```
 
-## Checklist repository AI-ready
+Il modello evidenzia che l'agente non e' un sostituto integrale del processo di sviluppo. E' un acceleratore cognitivo e operativo che deve essere inserito in un sistema di controllo.
 
-### Approfondimento operativo
+## 1. Glossario completo
 
-Questo argomento va letto come una competenza di progettazione del lavoro. Un coding agent produce valore quando riceve un obiettivo chiaro, contesto sufficiente, strumenti sicuri e criteri di verifica. Se manca uno di questi elementi, l'agente puo' sembrare produttivo ma generare debito tecnico.
+Il tema "Glossario completo" va interpretato all'interno del capitolo "Appendici" come componente di un sistema agentico piu' ampio. In un corso universitario non e' sufficiente conoscere la definizione nominale: occorre comprenderne funzione, vincoli, relazioni con gli altri componenti e criteri di valutazione.
 
-### Esempio pratico
+La domanda didattica fondamentale e': quale evidenza permette di dire che questo componente migliora il processo di sviluppo? La risposta deve includere qualita' del codice, sicurezza, tracciabilita', costo, esperienza dello sviluppatore e possibilita' di verifica indipendente.
 
-Trasforma sempre richieste vaghe in task operativi. Invece di "sistema questa parte", formula: cosa deve cambiare, cosa non deve cambiare, quali file o layer sono coinvolti, quali test devono passare e quale output finale vuoi ricevere.
+### Implicazioni per la pratica
 
-### Errori comuni
+Dal punto di vista operativo, lo studente deve chiedersi quali assunzioni vengono introdotte, quali evidenze possono confermarle e quali limiti vanno comunicati a un reviewer umano. Ogni applicazione professionale dovrebbe produrre almeno tre artefatti: una specifica del task, un diff o output controllabile e una prova di verifica.
 
-Delegare troppo presto, non leggere il diff, non eseguire test, ignorare i limiti del contesto, dare accesso a tool troppo potenti e confondere una risposta fluida con una risposta verificata.
+### Criteri di valutazione
 
+- Correttezza rispetto al requisito, non solo plausibilita' del codice.
+- Aderenza alle convenzioni del progetto e ai vincoli architetturali.
+- Minimizzazione del rischio tramite test, review e tracciabilita'.
+- Chiarezza nella dichiarazione di cio' che non e' stato verificato.
 
-- README aggiornato.
-- AGENTS.md, CLAUDE.md o istruzioni equivalenti.
-- Script test, lint e format standard.
-- Setup locale riproducibile.
-- Architettura e decisioni documentate.
-- Policy su segreti e comandi vietati.
-- CI funzionante e test veloci.
+## 2. Architetture di riferimento
 
-## Hardware consigliato
+Il tema "Architetture di riferimento" va interpretato all'interno del capitolo "Appendici" come componente di un sistema agentico piu' ampio. In un corso universitario non e' sufficiente conoscere la definizione nominale: occorre comprenderne funzione, vincoli, relazioni con gli altri componenti e criteri di valutazione.
 
-### Approfondimento operativo
+La domanda didattica fondamentale e': quale evidenza permette di dire che questo componente migliora il processo di sviluppo? La risposta deve includere qualita' del codice, sicurezza, tracciabilita', costo, esperienza dello sviluppatore e possibilita' di verifica indipendente.
 
-Questo argomento va letto come una competenza di progettazione del lavoro. Un coding agent produce valore quando riceve un obiettivo chiaro, contesto sufficiente, strumenti sicuri e criteri di verifica. Se manca uno di questi elementi, l'agente puo' sembrare produttivo ma generare debito tecnico.
+### Implicazioni per la pratica
 
-### Esempio pratico
+Dal punto di vista operativo, lo studente deve chiedersi quali assunzioni vengono introdotte, quali evidenze possono confermarle e quali limiti vanno comunicati a un reviewer umano. Ogni applicazione professionale dovrebbe produrre almeno tre artefatti: una specifica del task, un diff o output controllabile e una prova di verifica.
 
-Trasforma sempre richieste vaghe in task operativi. Invece di "sistema questa parte", formula: cosa deve cambiare, cosa non deve cambiare, quali file o layer sono coinvolti, quali test devono passare e quale output finale vuoi ricevere.
+### Criteri di valutazione
 
-### Errori comuni
+- Correttezza rispetto al requisito, non solo plausibilita' del codice.
+- Aderenza alle convenzioni del progetto e ai vincoli architetturali.
+- Minimizzazione del rischio tramite test, review e tracciabilita'.
+- Chiarezza nella dichiarazione di cio' che non e' stato verificato.
 
-Delegare troppo presto, non leggere il diff, non eseguire test, ignorare i limiti del contesto, dare accesso a tool troppo potenti e confondere una risposta fluida con una risposta verificata.
+## 3. Checklist repository AI-ready
 
+L'analisi del repository precede ogni modifica responsabile. Un agente deve identificare linguaggi, package manager, struttura dei moduli, test, CI, convenzioni, documentazione e dipendenze. Senza questa fase, il rischio e' applicare pattern generici a un sistema specifico.
 
-- Minimo locale: 16 GB RAM, SSD, modello piccolo quantizzato.
-- Buono consumer: 32-64 GB RAM, GPU 12-24 GB VRAM.
-- Enterprise: GPU server, model serving, monitoring, isolamento tenant e team MLOps.
+La comprensione architetturale non richiede che l'agente 'veda tutto' simultaneamente. Richiede una rappresentazione utile: layer, flussi, contratti pubblici, dipendenze critiche e test di copertura. Il dependency graph consente di stimare impatto prima del diff.
 
-## Costi reali cloud vs locale
+### Implicazioni per la pratica
 
-### Approfondimento operativo
+Dal punto di vista operativo, lo studente deve chiedersi quali assunzioni vengono introdotte, quali evidenze possono confermarle e quali limiti vanno comunicati a un reviewer umano. Ogni applicazione professionale dovrebbe produrre almeno tre artefatti: una specifica del task, un diff o output controllabile e una prova di verifica.
 
-I modelli locali sono attraenti per privacy e controllo, ma non sono automaticamente migliori. La loro utilita' dipende da modello, quantizzazione, VRAM, tool calling, dimensione del repository e complessita' del task. Spesso la soluzione migliore e' ibrida: locale per completamento e dati sensibili, cloud per reasoning difficile.
+### Criteri di valutazione
 
-### Benchmark personale
+- Correttezza rispetto al requisito, non solo plausibilita' del codice.
+- Aderenza alle convenzioni del progetto e ai vincoli architetturali.
+- Minimizzazione del rischio tramite test, review e tracciabilita'.
+- Chiarezza nella dichiarazione di cio' che non e' stato verificato.
 
-Crea un set di prove con bug reali, refactoring, test generation e spiegazioni di architettura. Misura successo, tempo, costo, qualita' del diff e numero di interventi umani. Non scegliere un modello da classifiche generiche: scegli su workload reale.
+## 4. Hardware consigliato
 
-### Regola pratica
+Il costo degli agenti comprende licenze, token, richieste premium, minuti CI, storage, GPU, energia, manutenzione e tempo umano. Una valutazione seria include anche rischio: un agente economico che genera difetti costosi e' in realta' caro.
 
-Se il task richiede comprensione profonda di piu' file e planning lungo, il cloud tende ancora a vincere. Se il task e' locale, ripetitivo e sensibile, il modello locale puo' essere perfetto.
+Hardware locale e cloud non sono alternative assolute. Il cloud offre capacita' e manutenzione ridotta; il locale offre controllo e costo marginale prevedibile. La scelta dipende da carico, dati, competenze e vincoli organizzativi.
 
+### Implicazioni per la pratica
 
-Il costo totale include licenze, token, richieste premium, minuti CI, hardware, energia, manutenzione, tempo umano e rischio. Il cloud vince spesso su qualita' e velocita'; il locale vince su controllo e privacy per task mirati.
+Dal punto di vista operativo, lo studente deve chiedersi quali assunzioni vengono introdotte, quali evidenze possono confermarle e quali limiti vanno comunicati a un reviewer umano. Ogni applicazione professionale dovrebbe produrre almeno tre artefatti: una specifica del task, un diff o output controllabile e una prova di verifica.
 
-## Prompt template professionali
+### Criteri di valutazione
 
-### Approfondimento operativo
+- Correttezza rispetto al requisito, non solo plausibilita' del codice.
+- Aderenza alle convenzioni del progetto e ai vincoli architetturali.
+- Minimizzazione del rischio tramite test, review e tracciabilita'.
+- Chiarezza nella dichiarazione di cio' che non e' stato verificato.
 
-Questo argomento va letto come una competenza di progettazione del lavoro. Un coding agent produce valore quando riceve un obiettivo chiaro, contesto sufficiente, strumenti sicuri e criteri di verifica. Se manca uno di questi elementi, l'agente puo' sembrare produttivo ma generare debito tecnico.
+## 5. Costi reali cloud vs locale
 
-### Esempio pratico
+I modelli locali offrono controllo e privacy, ma introducono vincoli hardware e qualitativi. Ollama e strumenti analoghi semplificano download, esecuzione e integrazione, ma non eliminano la necessita' di benchmarking sul proprio codice.
 
-Trasforma sempre richieste vaghe in task operativi. Invece di "sistema questa parte", formula: cosa deve cambiare, cosa non deve cambiare, quali file o layer sono coinvolti, quali test devono passare e quale output finale vuoi ricevere.
+VRAM, quantizzazione e dimensione del modello determinano latenza e qualita'. Una scelta responsabile valuta task reali: completamento, spiegazione, refactoring, test generation e debugging multi-file. L'architettura ibrida resta spesso la soluzione piu' equilibrata.
 
-### Errori comuni
+### Implicazioni per la pratica
 
-Delegare troppo presto, non leggere il diff, non eseguire test, ignorare i limiti del contesto, dare accesso a tool troppo potenti e confondere una risposta fluida con una risposta verificata.
+Dal punto di vista operativo, lo studente deve chiedersi quali assunzioni vengono introdotte, quali evidenze possono confermarle e quali limiti vanno comunicati a un reviewer umano. Ogni applicazione professionale dovrebbe produrre almeno tre artefatti: una specifica del task, un diff o output controllabile e una prova di verifica.
 
+### Criteri di valutazione
 
-```text
-Obiettivo: ...
-Contesto: ...
-Vincoli: ...
-Criteri di accettazione: ...
-Tool ammessi: ...
-Verifica: ...
-Output: piano, file modificati, test eseguiti, rischi residui.
-```
+- Correttezza rispetto al requisito, non solo plausibilita' del codice.
+- Aderenza alle convenzioni del progetto e ai vincoli architetturali.
+- Minimizzazione del rischio tramite test, review e tracciabilita'.
+- Chiarezza nella dichiarazione di cio' che non e' stato verificato.
 
-## Configurazioni enterprise esempio
+## 6. Prompt template professionali
 
-### Approfondimento operativo
+Il tema "Prompt template professionali" va interpretato all'interno del capitolo "Appendici" come componente di un sistema agentico piu' ampio. In un corso universitario non e' sufficiente conoscere la definizione nominale: occorre comprenderne funzione, vincoli, relazioni con gli altri componenti e criteri di valutazione.
 
-In enterprise, il problema principale non e' se l'agente sa scrivere codice. Il problema e' se l'organizzazione puo' governare dati, permessi, costi, responsabilita' e audit. Servono policy per modelli approvati, dati vietati, repository ammessi, tool MCP, logging, retention e approvazioni.
+La domanda didattica fondamentale e': quale evidenza permette di dire che questo componente migliora il processo di sviluppo? La risposta deve includere qualita' del codice, sicurezza, tracciabilita', costo, esperienza dello sviluppatore e possibilita' di verifica indipendente.
 
-### Scenario realistico
+### Implicazioni per la pratica
 
-In banca, un agente non dovrebbe leggere liberamente file con PII, segreti o dati cliente. Dovrebbe passare da gateway, DLP, masking e tool read-only. Le azioni mutanti, come deploy, query database o merge, devono avere approvazione e tracciabilita'.
+Dal punto di vista operativo, lo studente deve chiedersi quali assunzioni vengono introdotte, quali evidenze possono confermarle e quali limiti vanno comunicati a un reviewer umano. Ogni applicazione professionale dovrebbe produrre almeno tre artefatti: una specifica del task, un diff o output controllabile e una prova di verifica.
 
-### Principio guida
+### Criteri di valutazione
 
-Un agente enterprise deve essere potente per i task autorizzati e impotente fuori dal perimetro. La sicurezza migliore non e' chiedere al modello di comportarsi bene, ma progettare strumenti che rendano impossibile fare il danno sbagliato.
+- Correttezza rispetto al requisito, non solo plausibilita' del codice.
+- Aderenza alle convenzioni del progetto e ai vincoli architetturali.
+- Minimizzazione del rischio tramite test, review e tracciabilita'.
+- Chiarezza nella dichiarazione di cio' che non e' stato verificato.
 
+## 7. Configurazioni enterprise esempio
 
-```yaml
-permissions:
-  filesystem:
-    read: true
-    write_workspace: true
-    write_outside_workspace: false
-  shell:
-    allow: [rg, git diff, mvn test, npm test]
-    require_approval: [npm install, docker compose up, mvn deploy]
-    deny: [rm -rf, git reset --hard, kubectl delete]
-  database:
-    default: read_only
-    max_rows: 1000
-    mask_pii: true
-```
+Il tema "Configurazioni enterprise esempio" va interpretato all'interno del capitolo "Appendici" come componente di un sistema agentico piu' ampio. In un corso universitario non e' sufficiente conoscere la definizione nominale: occorre comprenderne funzione, vincoli, relazioni con gli altri componenti e criteri di valutazione.
 
-## Roadmap professionale per diventare AI Engineer/Agent Engineer
+La domanda didattica fondamentale e': quale evidenza permette di dire che questo componente migliora il processo di sviluppo? La risposta deve includere qualita' del codice, sicurezza, tracciabilita', costo, esperienza dello sviluppatore e possibilita' di verifica indipendente.
 
-### Approfondimento operativo
+### Implicazioni per la pratica
 
-Questo argomento va letto come una competenza di progettazione del lavoro. Un coding agent produce valore quando riceve un obiettivo chiaro, contesto sufficiente, strumenti sicuri e criteri di verifica. Se manca uno di questi elementi, l'agente puo' sembrare produttivo ma generare debito tecnico.
+Dal punto di vista operativo, lo studente deve chiedersi quali assunzioni vengono introdotte, quali evidenze possono confermarle e quali limiti vanno comunicati a un reviewer umano. Ogni applicazione professionale dovrebbe produrre almeno tre artefatti: una specifica del task, un diff o output controllabile e una prova di verifica.
 
-### Esempio pratico
+### Criteri di valutazione
 
-Trasforma sempre richieste vaghe in task operativi. Invece di "sistema questa parte", formula: cosa deve cambiare, cosa non deve cambiare, quali file o layer sono coinvolti, quali test devono passare e quale output finale vuoi ricevere.
+- Correttezza rispetto al requisito, non solo plausibilita' del codice.
+- Aderenza alle convenzioni del progetto e ai vincoli architetturali.
+- Minimizzazione del rischio tramite test, review e tracciabilita'.
+- Chiarezza nella dichiarazione di cio' che non e' stato verificato.
 
-### Errori comuni
+## 8. Roadmap professionale per diventare AI Engineer/Agent Engineer
 
-Delegare troppo presto, non leggere il diff, non eseguire test, ignorare i limiti del contesto, dare accesso a tool troppo potenti e confondere una risposta fluida con una risposta verificata.
+Il tema "Roadmap professionale per diventare AI Engineer/Agent Engineer" va interpretato all'interno del capitolo "Appendici" come componente di un sistema agentico piu' ampio. In un corso universitario non e' sufficiente conoscere la definizione nominale: occorre comprenderne funzione, vincoli, relazioni con gli altri componenti e criteri di valutazione.
 
+La domanda didattica fondamentale e': quale evidenza permette di dire che questo componente migliora il processo di sviluppo? La risposta deve includere qualita' del codice, sicurezza, tracciabilita', costo, esperienza dello sviluppatore e possibilita' di verifica indipendente.
 
-1. Consolida software engineering: Git, test, API, database, CI/CD, sicurezza.
-2. Impara fondamenti AI pratici: token, context, embeddings, RAG, tool calling.
-3. Diventa power user di Codex, Claude Code, Copilot, Cursor o equivalenti.
-4. Progetta repository AI-ready con istruzioni persistenti e test affidabili.
-5. Crea MCP server sicuri e tool interni con least privilege.
-6. Studia governance enterprise: DLP, audit, RBAC, cost control, compliance.
-7. Misura risultati: tempo, difetti, costo, review findings, developer experience.
+### Implicazioni per la pratica
 
-# Conclusione
+Dal punto di vista operativo, lo studente deve chiedersi quali assunzioni vengono introdotte, quali evidenze possono confermarle e quali limiti vanno comunicati a un reviewer umano. Ogni applicazione professionale dovrebbe produrre almeno tre artefatti: una specifica del task, un diff o output controllabile e una prova di verifica.
 
-Diventare esperto di coding agent non significa conoscere l'ultimo nome di modello. Significa saper progettare contesto, strumenti, vincoli e verifiche. Il valore umano si sposta su obiettivi corretti, architettura, sicurezza, review e responsabilita'. Questa e' la disciplina dell'agentic software engineering.
+### Criteri di valutazione
 
+- Correttezza rispetto al requisito, non solo plausibilita' del codice.
+- Aderenza alle convenzioni del progetto e ai vincoli architetturali.
+- Minimizzazione del rischio tramite test, review e tracciabilita'.
+- Chiarezza nella dichiarazione di cio' che non e' stato verificato.
 
-## Domande guida per NotebookLM
+## Caso di studio
 
-- Spiegami Appendici con esempi da sviluppatore backend enterprise.
-- Quali concetti devo padroneggiare prima di passare al capitolo successivo?
-- Crea 10 flashcard con domanda e risposta.
-- Genera 5 domande da colloquio su questo capitolo, con risposta ideale.
-- Trasforma le checklist in un piano di studio di 7 giorni.
-- Quali rischi pratici dovrei ricordare in un contesto aziendale?
+Un team che adotta agenti usa le appendici come base per standard interni: checklist repository, template AGENTS.md, policy tool e matrice costi. Le appendici non sono materiale secondario: sono strumenti di trasferimento dalla teoria alla pratica.
 
-## Mini-lab di consolidamento
+### Analisi del caso
 
-Scegli un repository piccolo o un progetto demo. Scrivi un task agentico usando questo formato:
+Il caso mostra che l'adozione di agenti non e' un problema meramente tecnico. Essa modifica responsabilita', tempi, interfacce di lavoro e criteri di qualita'. In una valutazione universitaria, la soluzione proposta deve essere giudicata non soltanto per funzionamento immediato, ma per manutenibilita', sicurezza, spiegabilita' e trasferibilita' ad altri contesti.
 
-```text
-Obiettivo: ...
-Contesto disponibile: ...
-Vincoli tecnici: ...
-Tool ammessi: ...
-Criteri di accettazione: ...
-Verifica obbligatoria: ...
-Rischi da dichiarare: ...
-```
+## Errori comuni
 
-Poi chiedi a NotebookLM di valutare se il task e' abbastanza chiaro per un coding agent.
+- Confondere output fluido con output corretto.
+- Delegare task ambigui senza criteri di accettazione.
+- Usare tool potenti senza least privilege e logging.
+- Non distinguere prototipo, codice di produzione e codice regolato.
+- Misurare la produttivita' solo in righe di codice o velocita' apparente.
+
+## Esercizi
+
+1. Personalizzare la checklist per un proprio repository.
+2. Stimare costo cloud/local per un team di dieci persone.
+3. Scrivere roadmap personale a sei mesi.
+
+## Domande di autovalutazione
+
+1. Quale parte del capitolo riguarda il modello linguistico e quale riguarda il sistema che lo circonda?
+2. Quali decisioni devono rimanere sotto responsabilita' umana?
+3. Quali metriche useresti per misurare se l'approccio proposto migliora davvero il processo software?
+4. Quali rischi sarebbero accettabili in un progetto didattico ma non in produzione?
+
+## Riferimenti essenziali
+
+- [OpenAI Codex](https://openai.com/codex/)
+- [OpenAI, Introducing the Codex app](https://openai.com/index/introducing-the-codex-app/)
+- [Anthropic, Claude Code overview](https://docs.anthropic.com/en/docs/claude-code/overview)
+- [GitHub Docs, About GitHub Copilot coding agent](https://docs.github.com/en/copilot/concepts/coding-agent/coding-agent)
+- [VS Code Docs, Using agents in Visual Studio Code](https://code.visualstudio.com/docs/copilot/agents/overview)
+- [Model Context Protocol, Architecture overview](https://modelcontextprotocol.io/docs/learn/architecture)
+- [Model Context Protocol, Specification architecture](https://modelcontextprotocol.io/specification/2025-06-18/architecture)
